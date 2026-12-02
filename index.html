@@ -264,14 +264,62 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stro
 .flat html,html.flat{scroll-snap-type:none}
 .flat #stage{position:relative;inset:auto;pointer-events:auto}
 .flat .scene{position:relative;inset:auto;visibility:visible;padding:96px 0 24px;perspective:none}
+.flat .scene{overflow-x:clip}
 .flat .fit{transform:none}
 .flat #track,.flat .rail,.flat .hint,.flat .corner{display:none}
 .flat .pj-slot{transform:none}
 .flat [data-p]{transition:opacity .7s,transform .7s cubic-bezier(.2,.7,.2,1)}
 .flat .scene:not(.in) [data-p]{opacity:0;transform:translateY(24px)}
 @media (max-width:1000px){.nav{display:none}}
-@media (max-width:760px){.pjs{grid-template-columns:minmax(0,1fr)}.pj-slot.l,.pj-slot.r,.pj-slot.c{transform:none}.num{display:none}.hero,.split,.cta-in,.techs{grid-template-columns:minmax(0,1fr)}.g2{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.line{display:none}.logo svg+svg{display:none}.faq .a{padding-left:22px}.top .btn.sm{padding:0 14px}}
-@media (max-width:460px){.steps,.inds{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:760px){.pjs{grid-template-columns:minmax(0,1fr)}.pj-slot.l,.pj-slot.r,.pj-slot.c{transform:none}.num{display:none}.hero,.split,.cta-in,.techs{grid-template-columns:minmax(0,1fr)}.g2{grid-template-columns:minmax(0,1fr)}.logo svg+svg{display:none}.faq .a{padding-left:22px}.top .btn.sm{padding:0 14px}}
+
+/* mobile menu */
+.mbtn{display:none}
+.mbtn i{position:absolute;left:14px;right:14px;height:2px;border-radius:2px;background:currentColor;transition:transform .45s var(--spr),top .45s var(--spr)}
+.mbtn i:first-child{top:17px}.mbtn i+i{top:25px}
+.menu-open .mbtn i:first-child{top:21px;transform:rotate(45deg)}.menu-open .mbtn i+i{top:21px;transform:rotate(-45deg)}
+.mnav{position:fixed;inset:0;z-index:19;display:flex;flex-direction:column;justify-content:space-between;gap:24px;padding:96px max(4vw,20px) calc(28px + env(safe-area-inset-bottom));background:var(--sheen),var(--glassh);backdrop-filter:blur(30px) saturate(1.6);-webkit-backdrop-filter:blur(30px) saturate(1.6);opacity:0;transition:opacity .35s;overflow-y:auto}
+.mnav[hidden]{display:none}.mnav.show{opacity:1}
+.mnav-in{display:flex;flex-direction:column;gap:2px}
+.mnav-in a{display:flex;align-items:baseline;gap:14px;padding:10px 0;font-family:var(--fd);font-variation-settings:'wdth' var(--wd);font-weight:var(--fdw);font-size:calc(clamp(28px,8.5vw,40px)*var(--fds));line-height:1.1;color:var(--head);opacity:0;transform:translateY(18px);transition:opacity .45s,transform .6s var(--spr),color .25s}
+.mnav-in a .mono{font-size:12px;font-weight:400;color:var(--acct)}
+.mnav-in a[aria-current=true]{color:var(--acct)}
+.mnav.show .mnav-in a{opacity:1;transform:none}
+.mnav-in a:nth-child(2){transition-delay:.03s}.mnav-in a:nth-child(3){transition-delay:.06s}.mnav-in a:nth-child(4){transition-delay:.09s}.mnav-in a:nth-child(5){transition-delay:.12s}.mnav-in a:nth-child(6){transition-delay:.15s}.mnav-in a:nth-child(7){transition-delay:.18s}
+.mnav-ft{display:flex;flex-direction:column;gap:12px}.mnav-ft .btn{justify-content:center}
+.mnav-c{padding:14px 18px;border-radius:16px;background:var(--tile);font-size:16px;font-weight:500;color:var(--head)}
+html.menu-open,html.menu-open body{overflow:hidden}
+@media (max-width:1000px){.mbtn{display:flex}}
+@media (max-width:560px){.top .btn.sm{display:none}}
+/* phone layout */
+@media (max-width:760px){
+.top{padding:12px 16px}.top-r{gap:8px}
+.flat .scene{padding:64px 0 8px}.flat .scene:first-child{padding-top:92px}
+.inner{padding:0 18px}
+.head{margin-bottom:20px}
+.hero{gap:8px}.hero .row .btn,.cta .row .btn{flex:1 1 auto;justify-content:center}
+.orb-wrap{--cell:clamp(18px,6vw,28px);padding:8px 0}
+.card{padding:20px;border-radius:22px}
+.svc{grid-template-columns:minmax(0,1fr)}.svc .ico{grid-row:auto;margin-bottom:8px;width:46px;height:46px;border-radius:14px}
+.ap{padding:18px;gap:16px}.ap .ico{width:44px;height:44px}
+.stats{gap:28px}
+.steps{grid-template-columns:minmax(0,1fr);grid-auto-rows:1fr;gap:0}
+.step{display:grid;grid-template-columns:56px minmax(0,1fr);column-gap:18px;padding-bottom:22px}
+.step{align-content:start}.step .n{grid-row:span 2}.step .h3{margin:14px 0 6px}
+.line{display:block;top:28px;left:27px;right:auto;width:2px;height:75%}
+.line .fill{transform-origin:top;animation-name:kdFillY;background:linear-gradient(180deg,rgba(2,146,236,.2),var(--acc))}
+.comet{top:0;left:50%;transform:rotate(90deg);animation-name:kdCometY}
+.panel{padding:22px 20px}.panel-bg{border-radius:22px}
+.grp{padding:8px 0;gap:8px}.grp>.mono{width:100%}
+.inds{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.inds .chip{padding:12px;font-size:15px}
+.faq button{padding:14px 16px;gap:12px}.faq .a{padding:0 16px 18px}
+.cta{padding:26px 20px}.cta-bg{border-radius:26px}
+.contact{padding:14px 16px}
+.foot{flex-direction:column;align-items:flex-start;gap:10px}
+}
+@keyframes kdFillY{0%{transform:scaleY(0);opacity:1}70%{transform:scaleY(1);opacity:1}86%{opacity:1}95%,100%{transform:scaleY(1);opacity:0}}
+@keyframes kdCometY{0%{top:0;opacity:0}3%{opacity:1}70%{top:100%;opacity:1}75%,100%{top:100%;opacity:0}}
+@media (hover:none){.card:hover,.ap:hover,.chip:hover,.contact:hover,.btn:hover,.tbtn:hover{translate:none}.chip:hover{background:var(--tile);color:var(--chip)}.inds .chip:hover,.grp .chip:hover{background:var(--tile)}.step:hover .h3{color:var(--head)}.step:hover .n{transform:none}.contact:hover{background:var(--tile)}:is(.card,.ap,.faq,.contact):hover::after{opacity:0}.card:hover .ico,.ap:hover .ico{transform:none}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -298,8 +346,18 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stro
 <div class="top-r">
 <button class="tbtn" id="themeBtn" type="button" aria-label="Включить светлую тему"><svg class="i sun" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16.25a4.25 4.25 0 1 0 0-8.5 4.25 4.25 0 0 0 0 8.5Z M12 2.75v1.5 M12 19.75v1.5 M5.46 5.46 4.4 4.4 M19.6 19.6l-1.06-1.06 M2.75 12h1.5 M19.75 12h1.5 M4.4 19.6l1.06-1.06 M18.54 5.46 19.6 4.4"/></svg><svg class="i moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.8 6.8 0 0 0 10.7 10.7Z"/></svg></button>
 <a class="btn sm" href="#contacts" data-go="7">Обсудить проект<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.75 12h14.5M13 5.75 19.25 12 13 18.25"/></svg></a>
+<button class="tbtn mbtn" id="menuBtn" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="mnav"><i></i><i></i></button>
 </div>
 </header>
+<div class="mnav" id="mnav" hidden>
+<nav class="mnav-in" aria-label="Мобильное меню">
+<a href="#services" data-go="1"><span class="mono">01</span>Услуги</a><a href="#projects" data-go="2"><span class="mono">02</span>Проекты</a><a href="#approach" data-go="3"><span class="mono">03</span>Подход</a><a href="#process" data-go="4"><span class="mono">04</span>Процесс</a><a href="#tech" data-go="5"><span class="mono">05</span>Технологии</a><a href="#faq" data-go="6"><span class="mono">06</span>FAQ</a><a href="#contacts" data-go="7"><span class="mono">07</span>Контакты</a>
+</nav>
+<div class="mnav-ft">
+<a class="btn" href="https://wa.me/77017788371" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.25a8.25 8.25 0 1 0-7.3-4.4L3.75 20.25l4.4-.95A8.2 8.2 0 0 0 12 20.25Z"/></svg>Обсудить проект</a>
+<a class="mnav-c" href="tel:+77017788371">+7 701 778 83 71</a><a class="mnav-c" href="mailto:ab@kazdata.tech">ab@kazdata.tech</a>
+</div>
+</div>
 
 <canvas id="warp" aria-hidden="true"></canvas>
 
@@ -661,7 +719,7 @@ function renderScenes(p) {
 function setCurrent(i) {
   cur = i;
   $$('#rail button').forEach((b, k) => b.setAttribute('aria-current', k === i));
-  $$('.nav a').forEach((a) => a.setAttribute('aria-current', +a.dataset.go === i));
+  $$('.nav a,.mnav-in a').forEach((a) => a.setAttribute('aria-current', +a.dataset.go === i));
 }
 
 /* navigation */
@@ -946,6 +1004,22 @@ addEventListener('pointermove', (e) => {
   el.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 100).toFixed(1) + '%');
   el.style.setProperty('--my', ((e.clientY - r.top) / r.height * 100).toFixed(1) + '%');
 }, { passive: true });
+/* mobile menu */
+(() => {
+  const btn = $('#menuBtn'), nav = $('#mnav');
+  let t = 0;
+  const set = (open) => {
+    clearTimeout(t);
+    btn.setAttribute('aria-expanded', open); btn.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
+    root.classList.toggle('menu-open', open);
+    if (open) { nav.hidden = false; requestAnimationFrame(() => requestAnimationFrame(() => nav.classList.add('show'))); }
+    else { nav.classList.remove('show'); t = setTimeout(() => { nav.hidden = true; }, 350); }
+  };
+  btn.addEventListener('click', () => set(nav.hidden || !nav.classList.contains('show')));
+  nav.addEventListener('click', (e) => { if (e.target.closest('a')) set(false); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !nav.hidden) { set(false); btn.focus(); } });
+  matchMedia('(min-width: 1001px)').addEventListener('change', (e) => { if (e.matches) set(false); });
+})();
 addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { resizeWarp(); flat = mq.matches; layout(); }, 120); });
 mq.addEventListener('change', () => { flat = mq.matches; layout(); });
 const startKey = location.hash.slice(1);
