@@ -173,10 +173,10 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stro
 .panel-bg{position:absolute;inset:0;background:var(--card);border-radius:24px}
 .panel .h2{font-size:calc(clamp(24px,4vh,36px)*var(--fds));margin:10px 0 18px}
 .grp{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;padding:8px 0}
-.grp>.mono{width:88px;color:var(--muted2)}
-.chip{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:12px;background:var(--tile);font-size:15px;color:var(--chip)}
+.grp>.mono{width:88px;font-family:var(--fb);font-size:14px;font-weight:500;color:var(--muted2)}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:8px 16px 8px 14px;border-radius:999px;background:var(--tile);font-size:15px;color:var(--chip)}
 .chip i{width:6px;height:6px;border-radius:50%;background:var(--acc)}
-.inds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.inds .chip{padding:16px;font-family:var(--fb);font-size:16px;font-weight:500}
+.inds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.inds .chip{padding:16px 18px;border-radius:18px;font-family:var(--fb);font-size:16px;font-weight:500}
 .faqs{display:flex;flex-direction:column;gap:10px}
 .faq{background:var(--card);border-radius:20px;transition:background-color .3s}.faq:hover{background:var(--cardh)}
 .faq.open{background:var(--cardh)}
@@ -316,7 +316,7 @@ html.menu-open,html.menu-open body{overflow:hidden}
 .comet{top:0;left:50%;transform:rotate(90deg);animation-name:kdCometY}
 .panel{padding:22px 20px}.panel-bg{border-radius:22px}
 .grp{padding:8px 0;gap:8px}.grp>.mono{width:100%}
-.inds{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.inds .chip{padding:12px;font-size:15px}
+.inds{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.inds .chip{padding:12px 14px;border-radius:16px;font-size:15px}
 .faq button{padding:14px 16px;gap:12px}.faq .a{padding:0 16px 18px}
 .cta{padding:26px 20px}.cta-bg{border-radius:26px}
 .contact{padding:14px 16px}
