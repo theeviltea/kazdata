@@ -53,7 +53,7 @@ def sol(ink):
 
 def logo_header(ink):
     return (f'<svg viewBox="555 259 594 318" aria-hidden="true">{defs("hm")}{mark("hm", ink)}</svg>'
-            f'<svg viewBox="345 628 960 165" aria-hidden="true">{defs("hw")}{word("hw", ink)}</svg>')
+            '<span class="lw" aria-hidden="true">Kaz<b>Data</b></span>')
 
 def logo_full(ink):
     return f'<svg viewBox="340 255 970 622" aria-hidden="true">{defs("fl")}{mark("fl", ink)}{word("fl", ink)}{sol(ink)}</svg>'
