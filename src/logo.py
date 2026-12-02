@@ -1,3 +1,4 @@
+import re
 """KazData Solutions logo as inline SVG (paths from KDS-Logo.svg)."""
 
 BLUE = "#0292EC"
@@ -60,3 +61,6 @@ def logo_header(ink):
 def logo_full(ink):
     return f'<svg viewBox="340 255 970 622" aria-hidden="true">{defs("fl")}{mark("fl", ink)}{word("fl", ink)}{sol(ink)}</svg>'
 
+def logo_mono():
+    # pixel KD mark in a single colour (follows currentColor)
+    return re.sub(r'fill="[^"]+"', 'fill="currentColor"', PIXEL_MARK)

@@ -191,7 +191,7 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stro
 .contact{display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:18px;background:var(--tile)}
 .contact svg{color:var(--acct);width:22px;height:22px}.contact small{display:block;font-size:13px;color:var(--muted2)}.contact b{font-size:17px;color:var(--head)}
 .foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px;margin-top:clamp(24px,5vh,48px);font-size:14px;color:var(--muted2)}
-.foot .logo svg{height:64px}
+.foot .logo{color:var(--muted2);transition:color .3s}.foot .logo:hover{color:var(--acct)}.foot .logo svg{height:30px}
 /* HUD */
 .rail{position:fixed;right:max(2vw,14px);top:50%;transform:translateY(-50%);z-index:15;display:flex;flex-direction:column;gap:6px}
 .rail button{all:unset;cursor:pointer;display:flex;align-items:center;justify-content:flex-end;gap:10px;height:28px;font-family:var(--fm);font-size:11px;color:transparent;transition:color .3s}
@@ -549,7 +549,7 @@ html.menu-open,html.menu-open body{overflow:hidden}
 </div>
 </div>
 <div class="foot">
-<a class="logo" href="#top" data-go="0" aria-label="KazData Solutions — в начало" data-p>%%LOGO_FULL%%</a>
+<a class="logo flogo" href="#top" data-go="0" aria-label="KazData Solutions — в начало" data-p>%%LOGO_MONO%%</a>
 <span data-p>Казахстан · работаем по всему миру</span>
 <span data-p>© 2026 KazData Solutions</span>
 </div>
