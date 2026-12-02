@@ -198,25 +198,13 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stro
 .rail button:hover,.rail button[aria-current=true]{color:var(--muted)}
 .rail button[aria-current=true] i{background:var(--acc);transform:scale(1.25)}
 .rail button:focus-visible{outline:2px solid var(--acc)}
-.hud{position:fixed;right:max(4vw,16px);bottom:18px;z-index:15;display:flex;align-items:center;gap:12px;font-family:var(--fm);font-size:12px;color:var(--muted2)}
-.hud .bar{width:120px;height:2px;background:var(--line)}.hud .bar b{display:block;height:100%;width:0;background:var(--acc)}
-.hud #hudName{color:var(--text)}
 .hint{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:15;display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);transition:opacity .4s;pointer-events:none}
 .hint svg{animation:nudge 1.6s ease-in-out infinite}
 @keyframes nudge{50%{transform:translateY(4px)}}
-.dock{position:fixed;left:max(4vw,16px);bottom:14px;z-index:25;display:flex;align-items:center;gap:6px;padding:6px;border-radius:999px;background:var(--hdr);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
-.dock>span{padding:0 8px 0 10px;font-family:var(--fm);font-size:11px;color:var(--muted2)}
-.dbtn{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border-radius:999px;border:0;background:var(--tile);cursor:pointer;font-size:13px;color:var(--text)}
-.dbtn b{font-weight:600;color:var(--head)}
-.menu{position:absolute;left:0;bottom:calc(100% + 10px);width:300px;padding:8px;border-radius:18px;background:var(--card);box-shadow:var(--sh)}
-.menu button{all:unset;box-sizing:border-box;width:100%;display:flex;flex-direction:column;gap:2px;padding:10px 12px;border-radius:12px;cursor:pointer}
-.menu button:hover,.menu button[aria-checked=true]{background:var(--tile)}
-.menu button:focus-visible{outline:2px solid var(--acc)}
-.menu b{font-size:18px;color:var(--head);font-weight:600}.menu small{font-size:12px;color:var(--muted2)}
 /* frosted glass surfaces */
-.card,.pj-bg,.panel-bg,.cta-bg,.faq,.ap,.pill,.tag,.menu{background:var(--sheen),var(--glass);backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);box-shadow:var(--gsh)}
+.card,.pj-bg,.panel-bg,.cta-bg,.faq,.ap,.pill,.tag{background:var(--sheen),var(--glass);backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);box-shadow:var(--gsh)}
 .card:hover,.pj-slot:hover .pj-bg,.faq:hover,.faq.open{background:var(--sheen),var(--glassh)}
-.top,.dock{backdrop-filter:blur(24px) saturate(1.7);-webkit-backdrop-filter:blur(24px) saturate(1.7)}
+.top{backdrop-filter:blur(24px) saturate(1.7);-webkit-backdrop-filter:blur(24px) saturate(1.7)}
 .top{box-shadow:inset 0 -1px 0 rgba(255,255,255,.04)}
 /* hovers */
 .btn{position:relative;overflow:hidden;isolation:isolate;transition:translate .35s var(--spr),background-color .25s,box-shadow .35s}
@@ -252,7 +240,6 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stro
 .stat b{transition:color .3s}.stat:hover b{color:var(--acct)}
 .pm-x{transition:background .25s,transform .45s var(--spr)}.pm-x:hover{transform:rotate(90deg)}
 .pm-arr{transition:background .25s,transform .35s var(--spr)}.pm-arr:not(:disabled):hover{transform:scale(1.1)}
-.dbtn{transition:background .25s}.dbtn:hover{background:var(--soft2)}
 .rail button i{transition:all .3s,transform .4s var(--spr)}.rail button:hover i{transform:scale(1.5);background:var(--acc)}
 /* orb scatter */
 .vx{transform-style:preserve-3d}
@@ -261,6 +248,15 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stro
 .halo,.tag{transition:scale 1s var(--spr),translate .9s var(--spr)}
 .orb.hot .halo{scale:1.14}
 .orb.hot .t1{translate:-18px -14px}.orb.hot .t2{translate:18px -14px}.orb.hot .t3{translate:18px 14px}.orb.hot .t4{translate:-18px 14px}
+/* header actions */
+.top-r{display:flex;align-items:center;gap:10px}
+.tbtn{position:relative;display:flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:var(--tile);color:var(--head);cursor:pointer;overflow:hidden;transition:background .25s,translate .35s var(--spr)}
+.tbtn:hover{background:var(--soft2);translate:0 -2px}.tbtn:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.tbtn svg{position:absolute;width:20px;height:20px;transition:transform .6s var(--spr),opacity .35s}
+.tbtn .moon{opacity:0;transform:rotate(-90deg) scale(.4)}
+[data-theme=light] .tbtn .sun{opacity:0;transform:rotate(90deg) scale(.4)}[data-theme=light] .tbtn .moon{opacity:1;transform:none}
+.tbtn:hover .sun{transform:rotate(45deg)}[data-theme=light] .tbtn:hover .moon{transform:rotate(-18deg)}
+.rail button i{border-radius:50%}
 /* flat mode: phones and reduced motion */
 .flat html,html.flat{scroll-snap-type:none}
 .flat #stage{position:relative;inset:auto;pointer-events:auto}
@@ -271,8 +267,8 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stro
 .flat [data-p]{transition:opacity .7s,transform .7s cubic-bezier(.2,.7,.2,1)}
 .flat .scene:not(.in) [data-p]{opacity:0;transform:translateY(24px)}
 @media (max-width:1000px){.nav{display:none}}
-@media (max-width:760px){.pjs{grid-template-columns:minmax(0,1fr)}.pj-slot.l,.pj-slot.r,.pj-slot.c{transform:none}.num{display:none}.hero,.split,.cta-in,.techs{grid-template-columns:minmax(0,1fr)}.g2{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.line{display:none}.hud{display:none}.logo svg+svg{display:none}.faq .a{padding-left:22px}.top .btn.sm{padding:0 14px}}
-@media (max-width:460px){.steps,.inds{grid-template-columns:minmax(0,1fr)}.dock>span{display:none}}
+@media (max-width:760px){.pjs{grid-template-columns:minmax(0,1fr)}.pj-slot.l,.pj-slot.r,.pj-slot.c{transform:none}.num{display:none}.hero,.split,.cta-in,.techs{grid-template-columns:minmax(0,1fr)}.g2{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.line{display:none}.logo svg+svg{display:none}.faq .a{padding-left:22px}.top .btn.sm{padding:0 14px}}
+@media (max-width:460px){.steps,.inds{grid-template-columns:minmax(0,1fr)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -282,7 +278,10 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stro
 <nav class="nav" aria-label="Основное меню">
 <a href="#services" data-go="1">Услуги</a><a href="#projects" data-go="2">Проекты</a><a href="#approach" data-go="3">Подход</a><a href="#process" data-go="4">Процесс</a><a href="#tech" data-go="5">Технологии</a><a href="#faq" data-go="6">FAQ</a><a href="#contacts" data-go="7">Контакты</a>
 </nav>
+<div class="top-r">
+<button class="tbtn" id="themeBtn" type="button" aria-label="Включить светлую тему"><svg class="i sun" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16.25a4.25 4.25 0 1 0 0-8.5 4.25 4.25 0 0 0 0 8.5Z M12 2.75v1.5 M12 19.75v1.5 M5.46 5.46 4.4 4.4 M19.6 19.6l-1.06-1.06 M2.75 12h1.5 M19.75 12h1.5 M4.4 19.6l1.06-1.06 M18.54 5.46 19.6 4.4"/></svg><svg class="i moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.8 6.8 0 0 0 10.7 10.7Z"/></svg></button>
 <a class="btn sm" href="#contacts" data-go="7">Обсудить проект<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.75 12h14.5M13 5.75 19.25 12 13 18.25"/></svg></a>
+</div>
 </header>
 
 <canvas id="warp" aria-hidden="true"></canvas>
@@ -454,17 +453,8 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stro
 
 <div id="track" aria-hidden="true"></div>
 <nav class="rail" id="rail" aria-label="Сцены"></nav>
-<div class="hud" aria-hidden="true"><span><span id="hudN">01</span> / <span id="hudT">07</span></span><span id="hudName">Главная</span><span class="bar"><b id="hudBar"></b></span></div>
 <div class="hint" id="hint" aria-hidden="true">Листайте — летим дальше<svg class="i" viewBox="0 0 24 24"><path d="M6 9.5l6 6 6-6"/></svg></div>
 
-<div class="dock" id="dock">
-<span>Превью</span>
-<button class="dbtn" id="themeBtn" type="button" aria-label="Переключить тему"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.8 6.8 0 0 0 10.7 10.7Z"/></svg><span id="themeLbl">Тёмная</span></button>
-<div style="position:relative">
-<button class="dbtn" id="fontBtn" type="button" aria-haspopup="true" aria-expanded="false">Шрифт: <b id="fontLbl">A · Warp</b></button>
-<div class="menu" id="fontMenu" role="menu" hidden></div>
-</div>
-</div>
 
 <div class="pmo" id="pmo" hidden>
 <div class="pmd" role="dialog" aria-modal="true" aria-labelledby="pmTitle">
@@ -500,7 +490,7 @@ const FONTS = {
   F: { name: 'Монолит', note: 'Dela Gothic One + Onest', d: "'Dela Gothic One', sans-serif", b: 'Onest, sans-serif', m: "'Martian Mono', monospace", w: 400, t: 'none', s: .92, ls: '-0.01em', wd: null },
   G: { name: 'Классика', note: 'Geologica + Inter (текущий)', d: 'Geologica, sans-serif', b: 'Inter, sans-serif', m: "'Martian Mono', monospace", w: 600, t: 'none', s: 1, ls: '-0.03em', wd: null }
 };
-let font = FONTS.A;
+let font = FONTS.B;
 
 /* split headings into word pieces */
 $$('[data-split]').forEach((el) => {
@@ -562,7 +552,6 @@ S.forEach((s, i) => {
   b.append(t, document.createElement('i'));
   rail.append(b);
 });
-$('#hudT').textContent = String(N).padStart(2, '0');
 
 /* mode */
 const mq = matchMedia('(max-width: 760px), (prefers-reduced-motion: reduce)');
@@ -644,13 +633,10 @@ function renderScenes(p) {
   force = false;
   const idx = clamp(Math.round(p - 0.2), 0, N - 1);
   if (idx !== cur) setCurrent(idx);
-  $('#hudBar').style.width = (clamp(p / (N - 1)) * 100).toFixed(1) + '%';
   $('#hint').style.opacity = p > 0.08 ? 0 : 1;
 }
 function setCurrent(i) {
   cur = i;
-  $('#hudN').textContent = String(i + 1).padStart(2, '0');
-  $('#hudName').textContent = S[i].name;
   $$('#rail button').forEach((b, k) => b.setAttribute('aria-current', k === i));
   $$('.nav a').forEach((a) => a.setAttribute('aria-current', +a.dataset.go === i));
 }
@@ -678,39 +664,21 @@ $$('#faqs .faq').forEach((f) => {
 });
 
 /* theme */
-const themeLbl = $('#themeLbl');
 function setTheme(t) {
   root.dataset.theme = t;
-  themeLbl.textContent = t === 'light' ? 'Светлая' : 'Тёмная';
+  $('#themeBtn').setAttribute('aria-label', t === 'light' ? 'Включить тёмную тему' : 'Включить светлую тему');
   store.set('kd-theme', t);
   readColors();
 }
 $('#themeBtn').addEventListener('click', () => setTheme(root.dataset.theme === 'light' ? 'dark' : 'light'));
 
 /* fonts */
-const fontMenu = $('#fontMenu'), fontBtn = $('#fontBtn');
-Object.entries(FONTS).forEach(([k, f]) => {
-  const b = document.createElement('button');
-  b.type = 'button'; b.setAttribute('role', 'menuitemradio'); b.dataset.font = k;
-  const t = document.createElement('b'); t.textContent = k + ' · ' + f.name; t.style.fontFamily = f.d; t.style.fontWeight = f.w;
-  const s = document.createElement('small'); s.textContent = f.note;
-  b.append(t, s);
-  b.addEventListener('click', () => { setFont(k); toggleMenu(false); fontBtn.focus(); });
-  fontMenu.append(b);
-});
-function toggleMenu(open) { fontMenu.hidden = !open; fontBtn.setAttribute('aria-expanded', open); if (open) { const c = $('[aria-checked=true]', fontMenu) || $('button', fontMenu); c.focus(); } }
-fontBtn.addEventListener('click', () => toggleMenu(fontMenu.hidden));
-document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !fontMenu.hidden) { toggleMenu(false); fontBtn.focus(); } });
-document.addEventListener('pointerdown', (e) => { if (!fontMenu.hidden && !e.target.closest('#dock')) toggleMenu(false); });
 function setFont(k) {
   font = FONTS[k] || FONTS.A;
   const st = root.style;
   st.setProperty('--fd', font.d); st.setProperty('--fb', font.b); st.setProperty('--fm', font.m);
   st.setProperty('--fdw', font.w); st.setProperty('--fdt', font.t); st.setProperty('--fds', font.s); st.setProperty('--fdls', font.ls);
   st.setProperty('--wd', font.wd ? font.wd[0] : 100);
-  $('#fontLbl').textContent = k + ' · ' + font.name;
-  $$('button', fontMenu).forEach((b) => b.setAttribute('aria-checked', b.dataset.font === k));
-  store.set('kd-font', k);
   const fam = font.d.split(',')[0];
   Promise.all([document.fonts.load(`${font.w} 40px ${fam}`), document.fonts.load(`400 16px ${font.b.split(',')[0]}`)]).catch(() => {}).then(() => layout());
 }
@@ -913,7 +881,7 @@ addEventListener('resize', () => { if (!pmo.hidden) pmGo(pmIdx, false); });
 
 /* init */
 setTheme(store.get('kd-theme') === 'light' ? 'light' : 'dark');
-setFont(store.get('kd-font') || 'A');
+setFont('B');
 resizeWarp();
 layout();
 let rz;
