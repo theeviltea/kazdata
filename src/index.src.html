@@ -65,13 +65,13 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stro
 .row{display:flex;flex-wrap:wrap;gap:12px}
 .badges{display:flex;flex-wrap:wrap;gap:10px 24px;margin:0;padding:0;list-style:none;font-size:14px;color:var(--muted)}
 .badges li{display:inline-flex;align-items:center;gap:8px}.badges b{color:var(--head);font-weight:600}.badges svg{color:var(--acc)}
-.orb-wrap{display:flex;justify-content:center;align-items:center;--cell:clamp(18px,min(2.5vw,4vh),36px);--gap:calc(var(--cell)*.24)}
+.orb-wrap{display:flex;justify-content:center;align-items:center;--cell:clamp(18px,min(2.5vw,4vh),36px);--gap:calc(var(--cell)*.24);--tile:calc(var(--cell)*.6923);--tgap:calc(var(--tile)*.24)}
 .orb{position:relative;display:grid;place-items:center;width:calc(var(--cell)*12 + var(--gap)*8);aspect-ratio:1}
 .halo{position:absolute;inset:0;border-radius:50%;pointer-events:none}
 .halo i{position:absolute;inset:0;border-radius:50%;border:1px dashed rgba(2,146,236,.35);animation:spin 70s linear infinite}
 .halo i+i{inset:13%;border:1px solid var(--line);border-top-color:rgba(2,146,236,.75);animation-duration:36s;animation-direction:reverse}
-.vox{display:grid;grid-template-columns:repeat(9,var(--cell));gap:var(--gap)}
-.vx{display:block;width:var(--cell);height:var(--cell)}.vx.empty b{animation:none;opacity:0}
+.vox{display:grid;grid-template-columns:repeat(13,var(--tile));gap:var(--tgap)}
+.vx{display:block;width:var(--tile);height:var(--tile)}.vx.empty b{animation:none;opacity:0}
 .vx b{position:relative;display:block;width:100%;height:100%;border-radius:0;background:var(--tile);animation:vox 3.6s steps(3,jump-none) infinite}
 .vx.mid b{background:rgba(2,146,236,.34)}
 .vx.on b{background:#0292EC}
@@ -642,18 +642,18 @@ $$('[data-split]').forEach((el) => {
 /* voxel cloud */
 const rnd = (n) => { const x = Math.sin(n * 12.9898 + 78.233) * 43758.5453; return x - Math.floor(x); };
 const vox = $('#vox');
-for (let y = 0; y < 9; y++) for (let x = 0; x < 9; x++) {
+for (let y = 0; y < 13; y++) for (let x = 0; x < 13; x++) {
   const v = document.createElement('i');
-  const d = Math.hypot(x - 4, y - 4);
+  const d = Math.hypot(x - 6, y - 6);
   v.className = 'vx';
   v.dataset.gx = x; v.dataset.gy = y;
   const r = rnd(x * 17 + y * 31 + 3);
-  if (d > 4.35) v.classList.add('empty');
-  else if (d < 1.1 || r < .26) v.classList.add('on'); else if (r < .55) v.classList.add('mid');
+  if (d > 6.35) v.classList.add('empty');
+  else if (d < 1.6 || r < .26) v.classList.add('on'); else if (r < .55) v.classList.add('mid');
   v.dataset.p = 'v';
-  v.dataset.z = Math.round((rnd(x * 7 + y * 13 + 1) - .5) * 110 + Math.max(0, 4.35 - d) * 14);
+  v.dataset.z = Math.round((rnd(x * 7 + y * 13 + 1) - .5) * 110 + Math.max(0, 6.35 - d) * 9.6);
   const b = document.createElement('b');
-  b.style.animationDelay = ((x + y) * .16 + r * .4).toFixed(2) + 's';
+  b.style.animationDelay = ((x + y) * .11 + r * .4).toFixed(2) + 's';
   v.append(b);
   vox.append(v);
 }
@@ -1098,17 +1098,17 @@ let rz;
 (() => {
   const orb = $('#orb'), wrap = orb.parentElement;
   const ALL = [...vox.children].map((v) => ({ b: v.firstChild, x: +v.dataset.gx, y: +v.dataset.gy, z: +v.dataset.z || 0 }));
-  const VX = [...vox.children].filter((v) => !v.classList.contains('empty')).map((v, i) => ({ b: v.firstChild, x: +v.dataset.gx - 4, y: +v.dataset.gy - 4, r: rnd(i * 5 + 9), r2: rnd(i * 11 + 4) }));
+  const VX = [...vox.children].filter((v) => !v.classList.contains('empty')).map((v, i) => ({ b: v.firstChild, x: +v.dataset.gx - 6, y: +v.dataset.gy - 6, r: rnd(i * 5 + 9), r2: rnd(i * 11 + 4) }));
   let raf = 0, cx = 0, cy = 0, tmr = 0;
   const paint = () => {
     raf = 0;
-    const u = vox.offsetWidth / 9;
+    const u = vox.offsetWidth / 13;
     VX.forEach((q) => {
       const px = q.x * u, py = q.y * u, dx = px - cx, dy = py - cy, d = Math.hypot(dx, dy) || 1;
-      const f = Math.max(0, 1 - d / (u * 4.2)), push = f * f * u * 2.6;
+      const f = Math.max(0, 1 - d / (u * 6)), push = f * f * u * 3.7;
       const sp = .32 + q.r * .55;
-      const tx = q.x * u * sp + (q.r2 - .5) * u * .9 + dx / d * push;
-      const ty = q.y * u * sp + (q.r - .5) * u * .9 + dy / d * push;
+      const tx = q.x * u * sp + (q.r2 - .5) * u * 1.3 + dx / d * push;
+      const ty = q.y * u * sp + (q.r - .5) * u * 1.3 + dy / d * push;
       const g = Math.max(2, u * .1); // snap to the pixel grid
       q.b.style.translate = (Math.round(tx / g) * g).toFixed(1) + 'px ' + (Math.round(ty / g) * g).toFixed(1) + 'px';
       q.b.style.scale = (1 + f * .3 - q.r * .15).toFixed(2);
@@ -1122,22 +1122,22 @@ let rz;
 
   // icon cycle: Mobile → Web → Cloud → AI
   const ICONS = [
-    { tag: '.t1', m: ['..#####..', '..#...#..', '..#...#..', '..#...#..', '..#...#..', '..#...#..', '..#####..', '..##.##..', '..#####..'] },
-    { tag: '.t2', m: ['..#####..', '.#..#..#.', '#...#...#', '#...#...#', '#########', '#...#...#', '#...#...#', '.#..#..#.', '..#####..'] },
-    { tag: '.t4', m: ['.........', '.........', '....###..', '...#####.', '.########', '#########', '#########', '.#######.', '.........'] },
-    { tag: '.t3', m: ['.........', '.##..###.', '#..#..#..', '#..#..#..', '####..#..', '#..#..#..', '#..#..#..', '#..#.###.', '.........'] }
+    { tag: '.t1', m: ['...#######...', '...#.....#...', '...#.#.#.#...', '...#.....#...', '...#.#.#.#...', '...#.....#...', '...#.#.#.#...', '...#.....#...', '...#.....#...', '...#######...', '...#######...', '...###.###...', '...#######...'] },
+    { tag: '.t2', m: ['....#####....', '..##..#..##..', '.#...#.#...#.', '.#..#...#..#.', '#...#...#...#', '#...#...#...#', '#############', '#...#...#...#', '#...#...#...#', '.#..#...#..#.', '.#...#.#...#.', '..##..#..##..', '....#####....'] },
+    { tag: '.t4', m: ['.............', '.............', '.............', '......###....', '.....#####...', '..##.######..', '.############', '#############', '#############', '#############', '.###########.', '.............', '.............'] },
+    { tag: '.t3', m: ['.............', '.............', '..###...#####', '.#...#....#..', '.#...#....#..', '.#...#....#..', '.#####....#..', '.#...#....#..', '.#...#....#..', '.#...#....#..', '.#...#..#####', '.............', '.............'] }
   ];
   const tags = $$('.tag', orb);
   let ik = -1, itm = 0, hold = false;
   const showIcon = (k) => {
-    const ic = ICONS[k], u = vox.offsetWidth / 9;
+    const ic = ICONS[k], u = vox.offsetWidth / 13;
     vox.classList.add('icon');
     const fly = [];
     ALL.forEach((q) => {
       const on = ic.m[q.y][q.x] === '#';
       q.b.classList.toggle('px', on);
       const flatZ = ' ' + (-q.z) + 'px';
-      if (on && !reduced.matches) { q.b.style.transition = 'none'; q.b.style.translate = ((Math.random() - .5) * u * 3).toFixed(1) + 'px ' + ((Math.random() - .5) * u * 3).toFixed(1) + 'px' + flatZ; fly.push(q); }
+      if (on && !reduced.matches) { q.b.style.transition = 'none'; q.b.style.translate = ((Math.random() - .5) * u * 4.3).toFixed(1) + 'px ' + ((Math.random() - .5) * u * 4.3).toFixed(1) + 'px' + flatZ; fly.push(q); }
       else q.b.style.translate = '0px 0px' + flatZ; // flatten depth so the icon reads cleanly
     });
     void vox.offsetWidth;
