@@ -845,7 +845,11 @@ const smooth = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t *
 function nextSprite() { if (!flyBag.length) flyBag = FLY_IMG.map((_, i) => i).sort(() => Math.random() - .5); return flyBag.pop(); }
 function newFly(z) {
   const ang = Math.random() * Math.PI * 2, r = .5 + Math.random() * .65;
-  return { i: nextSprite(), x: Math.cos(ang) * r * 1.25, y: Math.sin(ang) * r * .85, z, s: .08 + Math.random() * .05, rot: (Math.random() - .5) * .6, vr: (Math.random() - .5) * .35, age: 0 };
+  const i = nextSprite(), nm = FLY_SRC[i], x = Math.cos(ang) * r * 1.25, y = Math.sin(ang) * r * .85;
+  // clouds drift level, the rocket points its nose along its path, the rest spin gently
+  const rot = nm.startsWith('cloud') ? 0 : nm === 'rocket' ? Math.atan2(y, x) + Math.PI / 4 : (Math.random() - .5) * .6;
+  const vr = nm.startsWith('cloud') || nm === 'rocket' ? 0 : (Math.random() - .5) * .35;
+  return { i, x, y, z, s: .08 + Math.random() * .05, rot, vr, age: 0 };
 }
 function resetFly() {
   const n = W < 760 ? 4 : 7;
