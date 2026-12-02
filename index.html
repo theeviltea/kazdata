@@ -148,7 +148,19 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stro
 .ap .ico{grid-row:auto;border-radius:50%;background:transparent;border:1px solid var(--line2)}
 .ap p{margin:6px 0 0;color:var(--muted);line-height:1.6}
 .steps{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
-.line{position:absolute;left:0;right:0;top:27px;height:1px;background:linear-gradient(90deg,var(--acc),transparent)}
+.line{position:absolute;top:27px;left:28px;right:calc((100% - 84px) / 4 - 28px);height:2px;border-radius:2px;background:var(--line2)}
+.line .fill{position:absolute;inset:0;border-radius:2px;background:linear-gradient(90deg,rgba(2,146,236,.2),var(--acc));transform-origin:left;animation:kdFill 5s linear infinite}
+@keyframes kdFill{0%{transform:scaleX(0);opacity:1}70%{transform:scaleX(1);opacity:1}86%{opacity:1}95%,100%{transform:scaleX(1);opacity:0}}
+.comet{position:absolute;top:50%;left:0;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px rgba(2,146,236,.5),0 0 18px 6px rgba(2,146,236,.8);animation:kdComet 5s linear infinite}
+.comet::before{content:"";position:absolute;right:50%;top:50%;width:140px;height:3px;margin-top:-1.5px;border-radius:3px;background:linear-gradient(90deg,transparent,rgba(1,200,254,.95))}
+@keyframes kdComet{0%{left:0;opacity:0}3%{opacity:1}70%{left:100%;opacity:1}75%,100%{left:100%;opacity:0}}
+.step .n{animation:5s linear infinite}
+.step:nth-child(2) .n{animation-name:kdN1}.step:nth-child(3) .n{animation-name:kdN2}.step:nth-child(4) .n{animation-name:kdN3}.step:nth-child(5) .n{animation-name:kdN4}
+@keyframes kdN1{0%{background:var(--bg);color:var(--acct);box-shadow:0 0 0 0 rgba(2,146,236,0),0 0 0 rgba(2,146,236,0)}2.0%{background:var(--acc);color:#fff;box-shadow:0 0 0 0 rgba(2,146,236,.75),0 0 30px rgba(2,146,236,.85)}14.0%,86%{background:var(--acc);color:#fff;box-shadow:0 0 0 16px rgba(2,146,236,0),0 0 18px rgba(2,146,236,.45)}95%,100%{background:var(--bg);color:var(--acct);box-shadow:0 0 0 0 rgba(2,146,236,0),0 0 0 rgba(2,146,236,0)}}
+@keyframes kdN2{0%,21.8%{background:var(--bg);color:var(--acct);box-shadow:0 0 0 0 rgba(2,146,236,0),0 0 0 rgba(2,146,236,0)}23.3%{background:var(--acc);color:#fff;box-shadow:0 0 0 0 rgba(2,146,236,.75),0 0 30px rgba(2,146,236,.85)}35.3%,86%{background:var(--acc);color:#fff;box-shadow:0 0 0 16px rgba(2,146,236,0),0 0 18px rgba(2,146,236,.45)}95%,100%{background:var(--bg);color:var(--acct);box-shadow:0 0 0 0 rgba(2,146,236,0),0 0 0 rgba(2,146,236,0)}}
+@keyframes kdN3{0%,45.2%{background:var(--bg);color:var(--acct);box-shadow:0 0 0 0 rgba(2,146,236,0),0 0 0 rgba(2,146,236,0)}46.7%{background:var(--acc);color:#fff;box-shadow:0 0 0 0 rgba(2,146,236,.75),0 0 30px rgba(2,146,236,.85)}58.7%,86%{background:var(--acc);color:#fff;box-shadow:0 0 0 16px rgba(2,146,236,0),0 0 18px rgba(2,146,236,.45)}95%,100%{background:var(--bg);color:var(--acct);box-shadow:0 0 0 0 rgba(2,146,236,0),0 0 0 rgba(2,146,236,0)}}
+@keyframes kdN4{0%,68.5%{background:var(--bg);color:var(--acct);box-shadow:0 0 0 0 rgba(2,146,236,0),0 0 0 rgba(2,146,236,0)}70.0%{background:var(--acc);color:#fff;box-shadow:0 0 0 0 rgba(2,146,236,.75),0 0 30px rgba(2,146,236,.85)}82.0%,86%{background:var(--acc);color:#fff;box-shadow:0 0 0 16px rgba(2,146,236,0),0 0 18px rgba(2,146,236,.45)}95%,100%{background:var(--bg);color:var(--acct);box-shadow:0 0 0 0 rgba(2,146,236,0),0 0 0 rgba(2,146,236,0)}}
+
 .step .n{display:flex;align-items:center;justify-content:center;width:56px;height:56px;border-radius:50%;background:var(--bg);border:1px solid var(--acc);font-family:var(--fm);font-size:14px;color:var(--acct)}
 .step .h3{margin:20px 0 10px}.step p{margin:0;color:var(--muted);line-height:1.6;font-size:15px}
 .techs{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px}
@@ -348,7 +360,7 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stro
 <div class="fit"><div class="inner">
 <div class="head"><div class="stack"><h2 class="disp h2" data-split>Четыре этапа от идеи до релиза</h2></div></div>
 <div class="steps">
-<div class="line" data-p></div>
+<div class="line" data-p="bg" aria-hidden="true"><i class="fill"></i><i class="comet"></i></div>
 <div class="step" data-p><span class="n">01</span><h3 class="disp h3">Аналитика</h3><p>Разбираем цели, пользователей и сценарии. Фиксируем требования и оценку.</p></div>
 <div class="step" data-p><span class="n">02</span><h3 class="disp h3">Проектирование</h3><p>Архитектура, прототип и UI-дизайн, согласованные до старта разработки.</p></div>
 <div class="step" data-p><span class="n">03</span><h3 class="disp h3">Разработка</h3><p>Короткие итерации с регулярными демо — вы видите прогресс каждую неделю.</p></div>
