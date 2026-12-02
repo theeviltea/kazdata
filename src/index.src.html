@@ -819,6 +819,7 @@ function resizeWarp() {
   ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
   const n = Math.round(Math.min(900, W * H / 2600));
   stars = Array.from({ length: n }, (_, i) => newStar(Math.random()));
+  if (typeof resetFly === 'function' && fly.length !== (W < 760 ? 4 : 7)) resetFly();
 }
 function newStar(z) { return { x: (Math.random() - .5) * 2.4, y: (Math.random() - .5) * 2.4, z: z || 1, c: Math.random() < .55 ? 0 : 1, sq: Math.random() < .35 }; }
 let glowT = 0;
@@ -834,6 +835,49 @@ function drawGlows(dt) {
     gr.addColorStop(0, hexA(g.c, g.a * k)); gr.addColorStop(1, hexA(g.c, 0));
     ctx.fillStyle = gr; ctx.fillRect(0, 0, W, H);
   });
+}
+/* flying pixel objects */
+const FLY_SRC = ['rocket', 'ufo', 'brain', 'laptop', 'phone', 'server', 'chip', 'cloud1', 'cloud2', 'cloud3'];
+const FLY_IMG = FLY_SRC.map((n) => { const im = new Image(); im.decoding = 'async'; im.src = 'img/fly/' + n + '.webp'; return im; });
+const canFilter = 'filter' in ctx;
+let fly = [], flyBag = [];
+const smooth = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); };
+function nextSprite() { if (!flyBag.length) flyBag = FLY_IMG.map((_, i) => i).sort(() => Math.random() - .5); return flyBag.pop(); }
+function newFly(z) {
+  const ang = Math.random() * Math.PI * 2, r = .5 + Math.random() * .65;
+  return { i: nextSprite(), x: Math.cos(ang) * r * 1.25, y: Math.sin(ang) * r * .85, z, s: .16 + Math.random() * .1, rot: (Math.random() - .5) * .6, vr: (Math.random() - .5) * .35, age: 0 };
+}
+function resetFly() {
+  const n = W < 760 ? 4 : 7;
+  fly = Array.from({ length: n }, (_, k) => newFly(.5 + (k + Math.random()) / n * 2.6));
+}
+function drawFly(dt, cx, cy, f) {
+  if (!fly.length) resetFly();
+  const sp = spd * 1.8;
+  for (const o of fly) {
+    o.z -= sp * dt; o.age += dt; o.rot += o.vr * dt;
+    if (o.z <= .18 || o.z > 3.3) Object.assign(o, newFly(o.z <= .18 ? 3.1 : .35));
+  }
+  fly.sort((a, b) => b.z - a.z);
+  for (const o of fly) {
+    const im = FLY_IMG[o.i];
+    if (!im.complete || !im.naturalWidth) continue;
+    const sx = cx + o.x / o.z * f, sy = cy + o.y / o.z * f;
+    const size = o.s / o.z * f, w = size * Math.min(1, im.naturalWidth / im.naturalHeight), h = size * Math.min(1, im.naturalHeight / im.naturalWidth);
+    if (sx + w < 0 || sx - w > W || sy + h < 0 || sy - h > H) continue;
+    // fade and blur toward the middle of the screen so content stays readable
+    const dn = Math.hypot((sx - cx) / (W * .5), (sy - cy) / (H * .5));
+    const vis = W < 760 ? smooth(.72, 1.12, dn) : smooth(.55, 1.02, dn);
+    const a = vis * Math.min(1, o.age / .8) * smooth(3.2, 2.2, o.z) * (col.light ? .85 : .8);
+    if (a < .02) continue;
+    const blur = (1 - vis) * 10 + Math.max(0, .45 - o.z) * 8;
+    ctx.save();
+    ctx.globalAlpha = a;
+    if (canFilter && blur > .4) ctx.filter = `blur(${blur.toFixed(1)}px)`;
+    ctx.translate(sx, sy); ctx.rotate(o.rot);
+    ctx.drawImage(im, -w / 2, -h / 2, w, h);
+    ctx.restore();
+  }
 }
 function drawWarp(dt) {
   ctx.clearRect(0, 0, W, H);
@@ -876,6 +920,7 @@ function drawWarp(dt) {
       ctx.fillRect(sx - sz / 2, sy - sz / 2, sz, sz);
     }
   }
+  drawFly(dt, cx, cy, f);
 }
 function hexA(h, a) { const n = parseInt(h.slice(1), 16); return `rgba(${n >> 16},${(n >> 8) & 255},${n & 255},${clamp(a).toFixed(3)})`; }
 
