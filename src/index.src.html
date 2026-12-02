@@ -1094,22 +1094,58 @@ setFont('B');
 resizeWarp();
 layout();
 let rz;
-/* orb: voxels scatter on hover */
+/* orb: voxels morph between icons and scatter on hover */
 (() => {
-  const orb = $('#orb'), wrap = orb.parentElement;
-  const ALL = [...vox.children].map((v) => ({ b: v.firstChild, x: +v.dataset.gx, y: +v.dataset.gy, z: +v.dataset.z || 0 }));
-  const VX = [...vox.children].filter((v) => !v.classList.contains('empty')).map((v, i) => ({ b: v.firstChild, x: +v.dataset.gx - 6, y: +v.dataset.gy - 6, r: rnd(i * 5 + 9), r2: rnd(i * 11 + 4) }));
-  let raf = 0, cx = 0, cy = 0, tmr = 0;
+  const orb = $('#orb'), wrap = orb.parentElement, tags = $$('.tag', orb);
+  const T = [...vox.children].map((v, i) => ({ b: v.firstChild, x: +v.dataset.gx, y: +v.dataset.gy, z: +v.dataset.z || 0, r: rnd(i * 5 + 9), r2: rnd(i * 11 + 4) }));
+  // Mobile → Web → Cloud → AI
+  const ICONS = [
+    { tag: '.t1', m: ['....#####....', '...#.###.#...', '...#.....#...', '...#.....#...', '...#.....#...', '...#.....#...', '...#.....#...', '...#.....#...', '...#.....#...', '...#.....#...', '...#.....#...', '...#.....#...', '....#####....'] },
+    { tag: '.t2', m: ['....#####....', '..##..#..##..', '.#...#.#...#.', '.#..#...#..#.', '#...#...#...#', '#...#...#...#', '#############', '#...#...#...#', '#...#...#...#', '.#..#...#..#.', '.#...#.#...#.', '..##..#..##..', '....#####....'] },
+    { tag: '.t4', m: ['.............', '.............', '.............', '.....###.....', '....#...#....', '..##.....##..', '.#.........#.', '#...........#', '#...........#', '.###########.', '.............', '.............', '.............'] },
+    { tag: '.t3', m: ['.............', '..........#..', '.....#...###.', '....###...#..', '....###......', '...#####.....', '..#######....', '###########..', '..#######....', '...#####.....', '....###......', '....###......', '.....#.......'] }
+  ];
+  ICONS.forEach((ic) => { ic.set = new Set(); ic.m.forEach((row, y) => [...row].forEach((ch, x) => { if (ch === '#') ic.set.add(y * 13 + x); })); });
+  let cur = -1, itm = 0, ptm = 0, hover = false, raf = 0, cx = 0, cy = 0, tmr = 0;
+  const pitch = () => vox.offsetWidth / 13;
+  const flat = (q) => '0px 0px ' + (-q.z) + 'px'; // icon tiles sit on one plane so the shape reads cleanly
+  const near = (i, set) => { let best = i, bd = 1e9; const x = i % 13, y = (i / 13) | 0; set.forEach((j) => { const d = (j % 13 - x) ** 2 + (((j / 13) | 0) - y) ** 2; if (d < bd) { bd = d; best = j; } }); return best; };
+  const off = (q, j, u) => ((j % 13 - q.x) * u).toFixed(1) + 'px ' + ((((j / 13) | 0) - q.y) * u).toFixed(1) + 'px ' + (-q.z) + 'px';
+  const light = (k) => { tags.forEach((t) => t.classList.toggle('lit', t.matches(ICONS[k].tag))); };
+  // morph: new pixels flow out of the nearest pixel of the previous icon, old ones slide into the new shape and fade
+  function morph(k) {
+    const u = pitch(), next = ICONS[k], prev = cur >= 0 ? ICONS[cur] : null, moved = [], still = reduced.matches;
+    vox.classList.add('icon');
+    T.forEach((q, i) => {
+      const on = next.set.has(i), was = prev ? prev.set.has(i) : false;
+      q.b.style.transitionDelay = '';
+      if (on && !was && !still) {
+        q.b.style.transition = 'none';
+        if (prev) q.b.style.translate = off(q, near(i, prev.set), u);
+        else { q.b.style.translate = ((Math.random() - .5) * u * 4.3).toFixed(1) + 'px ' + ((Math.random() - .5) * u * 4.3).toFixed(1) + 'px ' + (-q.z) + 'px'; q.dl = Math.random() * .3; }
+        moved.push(q);
+      } else if (!on && was && !still) { q.b.style.translate = off(q, near(i, next.set), u); q.park = true; }
+      else q.b.style.translate = flat(q);
+      q.b.classList.toggle('px', on);
+    });
+    void vox.offsetWidth;
+    moved.forEach((q) => { q.b.style.transition = ''; if (q.dl) { q.b.style.transitionDelay = q.dl.toFixed(2) + 's'; q.dl = 0; } q.b.style.translate = flat(q); });
+    clearTimeout(ptm);
+    ptm = setTimeout(() => T.forEach((q) => { if (!q.park) return; q.park = false; if (hover) return; q.b.style.transition = 'none'; q.b.style.translate = flat(q); void q.b.offsetWidth; q.b.style.transition = ''; }), 800);
+    cur = k; light(k);
+  }
+  const loop = () => { clearTimeout(itm); if (hover) return; morph((cur + 1) % ICONS.length); itm = setTimeout(loop, 3400); };
+  itm = setTimeout(loop, 2200);
+  // hover: scatter everything around the cursor
   const paint = () => {
     raf = 0;
-    const u = vox.offsetWidth / 13;
-    VX.forEach((q) => {
-      const px = q.x * u, py = q.y * u, dx = px - cx, dy = py - cy, d = Math.hypot(dx, dy) || 1;
-      const f = Math.max(0, 1 - d / (u * 6)), push = f * f * u * 3.7;
-      const sp = .32 + q.r * .55;
-      const tx = q.x * u * sp + (q.r2 - .5) * u * 1.3 + dx / d * push;
-      const ty = q.y * u * sp + (q.r - .5) * u * 1.3 + dy / d * push;
-      const g = Math.max(2, u * .1); // snap to the pixel grid
+    const u = pitch();
+    T.forEach((q) => {
+      const qx = q.x - 6, qy = q.y - 6, px = qx * u, py = qy * u, dx = px - cx, dy = py - cy, d = Math.hypot(dx, dy) || 1;
+      const f = Math.max(0, 1 - d / (u * 6)), push = f * f * u * 3.7, sp = .32 + q.r * .55;
+      const tx = qx * u * sp + (q.r2 - .5) * u * 1.3 + dx / d * push, ty = qy * u * sp + (q.r - .5) * u * 1.3 + dy / d * push;
+      const g = Math.max(2, u * .1);
+      q.b.style.transitionDelay = '';
       q.b.style.translate = (Math.round(tx / g) * g).toFixed(1) + 'px ' + (Math.round(ty / g) * g).toFixed(1) + 'px';
       q.b.style.scale = (1 + f * .3 - q.r * .15).toFixed(2);
     });
@@ -1119,48 +1155,20 @@ let rz;
     cx = (e.clientX - r.left - r.width / 2) * k; cy = (e.clientY - r.top - r.height / 2) * k;
     if (!raf) raf = requestAnimationFrame(paint);
   };
-
-  // icon cycle: Mobile → Web → Cloud → AI
-  const ICONS = [
-    { tag: '.t1', m: ['...#######...', '...#.....#...', '...#.#.#.#...', '...#.....#...', '...#.#.#.#...', '...#.....#...', '...#.#.#.#...', '...#.....#...', '...#.....#...', '...#######...', '...#######...', '...###.###...', '...#######...'] },
-    { tag: '.t2', m: ['....#####....', '..##..#..##..', '.#...#.#...#.', '.#..#...#..#.', '#...#...#...#', '#...#...#...#', '#############', '#...#...#...#', '#...#...#...#', '.#..#...#..#.', '.#...#.#...#.', '..##..#..##..', '....#####....'] },
-    { tag: '.t4', m: ['.............', '.............', '.............', '......###....', '.....#####...', '..##.######..', '.############', '#############', '#############', '#############', '.###########.', '.............', '.............'] },
-    { tag: '.t3', m: ['.............', '.............', '..###...#####', '.#...#....#..', '.#...#....#..', '.#...#....#..', '.#####....#..', '.#...#....#..', '.#...#....#..', '.#...#....#..', '.#...#..#####', '.............', '.............'] }
-  ];
-  const tags = $$('.tag', orb);
-  let ik = -1, itm = 0, hold = false;
-  const showIcon = (k) => {
-    const ic = ICONS[k], u = vox.offsetWidth / 13;
+  const scatter = (e) => { hover = true; clearTimeout(itm); orb.classList.add('hot'); aim(e); };
+  // leaving: fly straight back into the next icon and hold it
+  const settle = () => {
+    hover = false; orb.classList.remove('hot');
+    const k = (cur + 1) % ICONS.length;
     vox.classList.add('icon');
-    const fly = [];
-    ALL.forEach((q) => {
-      const on = ic.m[q.y][q.x] === '#';
-      q.b.classList.toggle('px', on);
-      const flatZ = ' ' + (-q.z) + 'px';
-      if (on && !reduced.matches) { q.b.style.transition = 'none'; q.b.style.translate = ((Math.random() - .5) * u * 4.3).toFixed(1) + 'px ' + ((Math.random() - .5) * u * 4.3).toFixed(1) + 'px' + flatZ; fly.push(q); }
-      else q.b.style.translate = '0px 0px' + flatZ; // flatten depth so the icon reads cleanly
-    });
-    void vox.offsetWidth;
-    fly.forEach((q) => { q.b.style.transition = ''; q.b.style.transitionDelay = (Math.random() * .3).toFixed(2) + 's'; q.b.style.translate = '0px 0px ' + (-q.z) + 'px'; });
-    tags.forEach((t) => t.classList.toggle('lit', t.matches(ic.tag)));
+    T.forEach((q, i) => { q.park = false; q.b.style.scale = ''; q.b.style.transitionDelay = (q.r * .12).toFixed(2) + 's'; q.b.classList.toggle('px', ICONS[k].set.has(i)); q.b.style.translate = flat(q); });
+    cur = k; light(k);
+    clearTimeout(itm); itm = setTimeout(loop, 3400);
   };
-  const hideIcon = () => {
-    vox.classList.remove('icon');
-    ALL.forEach((q) => { q.b.classList.remove('px'); q.b.style.transitionDelay = ''; q.b.style.translate = ''; });
-    tags.forEach((t) => t.classList.remove('lit'));
-  };
-  const cycle = (iconNow) => {
-    clearTimeout(itm);
-    if (hold) return;
-    if (iconNow) { ik = (ik + 1) % ICONS.length; showIcon(ik); itm = setTimeout(() => cycle(false), 3600); }
-    else { hideIcon(); itm = setTimeout(() => cycle(true), 2400); }
-  };
-  itm = setTimeout(() => cycle(true), 2600);
-  const reset = () => { orb.classList.remove('hot'); VX.forEach((q) => { q.b.style.translate = ''; q.b.style.rotate = ''; q.b.style.scale = ''; }); };
-  wrap.addEventListener('pointerenter', (e) => { if (reduced.matches || e.pointerType === 'touch') return; hold = true; clearTimeout(itm); hideIcon(); orb.classList.add('hot'); aim(e); });
-  wrap.addEventListener('pointermove', (e) => { if (orb.classList.contains('hot') && e.pointerType !== 'touch') aim(e); }, { passive: true });
-  wrap.addEventListener('pointerleave', (e) => { if (e.pointerType !== 'touch') { reset(); hold = false; itm = setTimeout(() => cycle(true), 1800); } });
-  wrap.addEventListener('pointerdown', (e) => { if (reduced.matches || e.pointerType !== 'touch') return; hold = true; clearTimeout(itm); hideIcon(); orb.classList.add('hot'); aim(e); clearTimeout(tmr); tmr = setTimeout(() => { reset(); hold = false; itm = setTimeout(() => cycle(true), 1800); }, 1100); });
+  wrap.addEventListener('pointerenter', (e) => { if (reduced.matches || e.pointerType === 'touch') return; scatter(e); });
+  wrap.addEventListener('pointermove', (e) => { if (hover && e.pointerType !== 'touch') aim(e); }, { passive: true });
+  wrap.addEventListener('pointerleave', (e) => { if (e.pointerType !== 'touch' && hover) settle(); });
+  wrap.addEventListener('pointerdown', (e) => { if (reduced.matches || e.pointerType !== 'touch') return; scatter(e); clearTimeout(tmr); tmr = setTimeout(settle, 1100); });
 })();
 /* spotlight that follows the cursor on glass surfaces */
 addEventListener('pointermove', (e) => {
