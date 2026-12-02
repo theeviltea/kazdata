@@ -86,7 +86,7 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stro
 /* projects */
 .pjs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
 .pj-slot{transition:transform .7s cubic-bezier(.2,.7,.2,1)}
-.pj-slot.l{transform:rotateY(18deg) translateZ(-40px)}.pj-slot.r{transform:rotateY(-18deg) translateZ(-40px)}.pj-slot.c{transform:translateZ(10px)}
+.pj-slot.l{transform:rotateY(10deg) translateZ(-30px)}.pj-slot.r{transform:rotateY(-10deg) translateZ(-30px)}.pj-slot.c{transform:translateZ(10px)}
 .pj-slot:hover{transform:translateZ(80px)}
 .pj{position:relative;padding:12px}
 .pj-bg{position:absolute;inset:0;border-radius:28px;background:var(--card);transition:background-color .4s}
@@ -109,6 +109,34 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stro
 .st-orda{background:#172A51}
 .star{position:absolute;fill:#129ED9}.star.s1{width:26%;left:6%;top:8%}.star.s2{width:12%;right:12%;top:14%;fill:#7CC6E9}.star.s3{width:18%;right:4%;bottom:6%;fill:#0B7DB0}
 .st-geo{background:#06280C}
+.pj-open{position:absolute;inset:0;z-index:3;transform:translateZ(3px);border:0;border-radius:28px;background:transparent;cursor:pointer}
+.pj-open:focus-visible{outline:2px solid var(--acc);outline-offset:4px}
+.pj-more{display:inline-flex;align-items:center;gap:6px;margin-top:12px;font-size:14px;font-weight:600;color:var(--acct);transition:gap .3s}.pj-slot:hover .pj-more{gap:10px}
+/* project modal */
+.pmo{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:clamp(10px,3vw,32px);background:rgba(4,8,14,.62);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);opacity:0;transition:opacity .35s}
+.pmo.show{opacity:1}.pmo[hidden]{display:none}
+.pmd{position:relative;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);width:min(1180px,100%);height:min(780px,100%);border-radius:32px;overflow:hidden;background:var(--card);box-shadow:0 40px 120px rgba(0,0,0,.45);transform:translateY(24px) scale(.97);transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.pmo.show .pmd{transform:none}
+.pm-x{position:absolute;top:16px;right:16px;z-index:3;display:flex;align-items:center;justify-content:center;width:44px;height:44px;border:0;border-radius:50%;background:var(--soft2);color:var(--head);cursor:pointer}
+.pm-x:hover{background:var(--soft)}
+.pm-gal{position:relative;min-height:0;display:flex;flex-direction:column}
+.pm-track{flex:1;min-height:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;outline:none}.pm-track::-webkit-scrollbar{display:none}
+.pm-slide{flex:0 0 100%;min-width:0;scroll-snap-align:center;display:flex;align-items:center;justify-content:center;padding:32px 40px 8px}
+.pm-phone{height:100%;max-height:640px;aspect-ratio:900/1948;padding:1.2%;box-sizing:border-box;border-radius:44px;background:#0B0E14;box-shadow:0 30px 60px rgba(0,0,0,.4),inset 0 0 0 1px rgba(255,255,255,.14)}
+.pm-phone img{display:block;width:100%;height:100%;object-fit:cover;border-radius:38px}
+.pm-desk{width:100%;max-height:100%;border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 30px 60px rgba(0,0,0,.4)}
+.pm-desk img{display:block;width:100%;height:auto}
+.pm-ctl{display:flex;align-items:center;justify-content:center;gap:14px;padding:14px 16px 22px}
+.pm-arr{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.16);color:#fff;cursor:pointer}.pm-arr:hover{background:rgba(255,255,255,.26)}.pm-arr:disabled{opacity:.35;cursor:default}
+.pm-dots{display:flex;gap:6px}.pm-dots button{width:8px;height:8px;padding:0;border:0;border-radius:4px;background:rgba(255,255,255,.4);cursor:pointer;transition:width .3s,background .3s}.pm-dots button[aria-current=true]{width:24px;background:#fff}
+.pm-info{min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:18px;padding:clamp(28px,4vw,48px) clamp(24px,3vw,40px)}
+.pm-info .mono{color:var(--muted2)}.pm-info h3{font-size:calc(clamp(32px,4vw,48px)*var(--fds))}
+.pm-lead{margin:0;font-size:18px;line-height:1.55;color:var(--text)}
+.pm-list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px}
+.pm-list li{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:14px;background:var(--soft);font-size:15px;line-height:1.5;color:var(--text)}
+.pm-list li svg{color:var(--acc);margin-top:1px}
+.pm-info .btn{align-self:flex-start;margin-top:auto}#pmLink[hidden]{display:none}
+@media (max-width:860px){.pmd{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,56%) minmax(0,1fr);height:100%;border-radius:24px}.pm-slide{padding:20px 16px 4px}.pm-phone{border-radius:30px}.pm-phone img{border-radius:26px}.pm-info{gap:14px}}
 /* sections */
 .head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 40px;margin-bottom:clamp(20px,4vh,40px)}
 .head .stack{gap:14px;max-width:700px}
@@ -282,27 +310,30 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stro
 <div class="pj-bg" data-p="bg"></div>
 <div class="pj-stage st-919" data-p role="img" aria-label="Экраны приложения 919: вакансии и поиск талантов">
 <i class="sh c1"></i><i class="sh d1"></i><i class="sh c2"></i><i class="sh d2"></i>
-<div class="ph ph-back"><img src="img/projects/919-talent.webp" alt="" loading="lazy" decoding="async"></div>
-<div class="ph ph-front"><img src="img/projects/919-vacancies.webp" alt="" loading="lazy" decoding="async"></div>
+<div class="ph ph-back"><img src="img/projects/919-2.webp" alt="" loading="lazy" decoding="async"></div>
+<div class="ph ph-front"><img src="img/projects/919-1.webp" alt="" loading="lazy" decoding="async"></div>
 </div>
-<div class="pj-info" data-p><div class="pj-top"><h3 class="disp h3">919</h3><span class="mono">ОАЭ</span></div><p>Маркетплейс найма для hospitality, ивентов, F&amp;B и сервиса.</p><div class="tags"><span>Мобильное приложение</span><span>B2B-платформа</span></div></div>
+<div class="pj-info" data-p><div class="pj-top"><h3 class="disp h3">919</h3><span class="mono">ОАЭ</span></div><p>Маркетплейс найма для hospitality, ивентов, F&amp;B и сервиса.</p><div class="tags"><span>Мобильное приложение</span><span>B2B-платформа</span></div><span class="pj-more">Подробнее<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.75 12h14.5M13 5.75 19.25 12 13 18.25"/></svg></span></div>
+<button class="pj-open" type="button" data-project="919" aria-label="Открыть проект 919"></button>
 </article></div>
 
 <div class="pj-slot c"><article class="pj">
 <div class="pj-bg" data-p="bg"></div>
 <div class="pj-stage st-orda" data-p role="img" aria-label="Главный экран фан-приложения ORDA">
 <svg class="star s1" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C12.8 8 16 11.2 24 12 16 12.8 12.8 16 12 24 11.2 16 8 12.8 0 12 8 11.2 11.2 8 12 0z"/></svg><svg class="star s2" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C12.8 8 16 11.2 24 12 16 12.8 12.8 16 12 24 11.2 16 8 12.8 0 12 8 11.2 11.2 8 12 0z"/></svg><svg class="star s3" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C12.8 8 16 11.2 24 12 16 12.8 12.8 16 12 24 11.2 16 8 12.8 0 12 8 11.2 11.2 8 12 0z"/></svg>
-<div class="ph ph-solo"><img src="img/projects/orda-home.webp" alt="" loading="lazy" decoding="async"></div>
+<div class="ph ph-solo"><img src="img/projects/orda-1.webp" alt="" loading="lazy" decoding="async"></div>
 </div>
-<div class="pj-info" data-p><div class="pj-top"><h3 class="disp h3">ORDA</h3><span class="mono">Казахстан</span></div><p>Официальное фан-приложение ФК «Ордабасы»: матчи, магазин, медиацентр, квизы.</p><div class="tags"><span>Мобильное приложение</span><span>E-commerce</span></div></div>
+<div class="pj-info" data-p><div class="pj-top"><h3 class="disp h3">ORDA</h3><span class="mono">Казахстан</span></div><p>Официальное фан-приложение ФК «Ордабасы»: матчи, магазин, медиацентр, квизы.</p><div class="tags"><span>Мобильное приложение</span><span>E-commerce</span></div><span class="pj-more">Подробнее<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.75 12h14.5M13 5.75 19.25 12 13 18.25"/></svg></span></div>
+<button class="pj-open" type="button" data-project="orda" aria-label="Открыть проект ORDA"></button>
 </article></div>
 
 <div class="pj-slot r"><article class="pj">
 <div class="pj-bg" data-p="bg"></div>
 <div class="pj-stage st-geo" data-p role="img" aria-label="Главная страница интернет-магазина Geokurs">
-<div class="gbr"><div class="br-top"><i></i><i></i><i></i><span></span></div><img src="img/projects/geokurs-home.webp" alt="" loading="lazy" decoding="async"></div>
+<div class="gbr"><div class="br-top"><i></i><i></i><i></i><span></span></div><img src="img/projects/geokurs-1.webp" alt="" loading="lazy" decoding="async"></div>
 </div>
-<div class="pj-info" data-p><div class="pj-top"><h3 class="disp h3">Geokurs</h3><span class="mono">Казахстан</span></div><p>Редизайн интернет-магазина геодезического оборудования.</p><div class="tags"><span>Веб</span><span>E-commerce</span><span>Редизайн</span></div></div>
+<div class="pj-info" data-p><div class="pj-top"><h3 class="disp h3">Geokurs</h3><span class="mono">Казахстан</span></div><p>Редизайн интернет-магазина геодезического оборудования.</p><div class="tags"><span>Веб</span><span>E-commerce</span><span>Редизайн</span></div><span class="pj-more">Подробнее<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.75 12h14.5M13 5.75 19.25 12 13 18.25"/></svg></span></div>
+<button class="pj-open" type="button" data-project="geokurs" aria-label="Открыть проект Geokurs"></button>
 </article></div>
 
 </div>
@@ -416,6 +447,24 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stro
 <div style="position:relative">
 <button class="dbtn" id="fontBtn" type="button" aria-haspopup="true" aria-expanded="false">Шрифт: <b id="fontLbl">A · Warp</b></button>
 <div class="menu" id="fontMenu" role="menu" hidden></div>
+</div>
+</div>
+
+<div class="pmo" id="pmo" hidden>
+<div class="pmd" role="dialog" aria-modal="true" aria-labelledby="pmTitle">
+<button class="pm-x" type="button" id="pmX" aria-label="Закрыть"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+<div class="pm-gal" id="pmGal">
+<div class="pm-track" id="pmTrack" tabindex="0" aria-label="Экраны проекта"></div>
+<div class="pm-ctl"><button class="pm-arr" type="button" id="pmPrev" aria-label="Предыдущий экран"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6s-6 4.42-6 6 6 6 6 6"/></svg></button><div class="pm-dots" id="pmDots"></div><button class="pm-arr" type="button" id="pmNext" aria-label="Следующий экран"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6s6 4.42 6 6-6 6-6 6"/></svg></button></div>
+</div>
+<div class="pm-info">
+<span class="mono" id="pmMeta"></span>
+<h3 class="disp" id="pmTitle"></h3>
+<p class="pm-lead" id="pmLead"></p>
+<ul class="pm-list" id="pmList"></ul>
+<div class="tags" id="pmTags"></div>
+<a class="btn" id="pmLink" target="_blank" rel="noopener" hidden><span id="pmLinkText"></span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+</div>
 </div>
 </div>
 
@@ -751,6 +800,84 @@ function flatCurrent() {
   if (best !== cur) setCurrent(best);
 }
 addEventListener('scroll', flatCurrent, { passive: true });
+
+
+/* project modal */
+const PROJECTS = {
+  '919': { meta: 'ОАЭ · мобильное приложение и B2B-платформа', title: '919', bg: '#3589F2',
+    lead: 'Маркетплейс найма для hospitality, ивентов, F&B, сервиса и модельного бизнеса. Соискатели находят смены и постоянную работу, работодатели — людей под задачу.',
+    list: ['Лента вакансий с фильтрами по сферам и срочным наймом', 'Режим «Готов сегодня»: соискатель показывает, что может выйти на смену', 'Поиск талантов по профилям, фото и видеовизиткам', 'Отклики и чаты между соискателем и работодателем', 'Подписки Premium и Max, админ-панель модерации'],
+    tags: ['iOS', 'Android', 'B2B-платформа', 'Админ-панель'],
+    shots: [['919-1', 'Лента вакансий'], ['919-2', 'Поиск талантов для работодателя'], ['919-3', 'Профиль соискателя'], ['919-4', 'Отклик на вакансию']], link: '' },
+  orda: { meta: 'Казахстан · мобильное приложение и веб-версия', title: 'ORDA', bg: 'linear-gradient(180deg,#172A51,#0E3A6E)',
+    lead: 'Официальное фан-приложение ФК «Ордабасы» (Шымкент): всё о клубе, билеты и магазин в одном месте.',
+    list: ['Матчи, билеты с выбором трибуны и QR-кодом на вход', 'Магазин атрибутики с корзиной и заказами', 'Медиацентр: новости, видео и трансляции', 'Фан-зона: квизы, прогнозы, конкурсы и форум', 'Баллы лояльности и AI-помощник'],
+    tags: ['iOS', 'Android', 'Веб', 'E-commerce'],
+    shots: [['orda-1', 'Главная'], ['orda-2', 'Фан-зона'], ['orda-3', 'Покупка билетов'], ['orda-4', 'Магазин']], link: '' },
+  geokurs: { meta: 'Казахстан · интернет-магазин', title: 'Geokurs', bg: 'linear-gradient(160deg,#06280C,#0B3A13)',
+    lead: 'Редизайн интернет-магазина геодезического оборудования: GNSS-приёмники, тахеометры, сканеры, БПЛА и ПО.',
+    list: ['Каталог с разделами и подборками оборудования', 'Карточка товара с выбором комплектации и покупкой в кредит', 'Корзина и оформление заказа', 'Сервисы: аренда, trade-in, метрология, сервисный центр', 'Личный кабинет, десктоп и мобильная версия'],
+    tags: ['Веб', 'E-commerce', 'Редизайн'],
+    shots: [['geokurs-1', 'Главная', 'd'], ['geokurs-2', 'Каталог', 'd'], ['geokurs-3', 'Карточка товара', 'd'], ['geokurs-4', 'Мобильная главная']],
+    link: 'https://geokurs-online.kz', linkText: 'geokurs-online.kz' }
+};
+const pmo = $('#pmo'), pmTrack = $('#pmTrack'), pmDots = $('#pmDots');
+let pmIdx = 0, pmN = 0, pmOpener = null;
+function pmGo(i, smooth = true) {
+  pmIdx = clamp(i, 0, pmN - 1);
+  pmTrack.scrollTo({ left: pmIdx * pmTrack.clientWidth, behavior: smooth ? 'smooth' : 'auto' });
+  pmSync();
+}
+function pmSync() {
+  $$('button', pmDots).forEach((b, k) => b.setAttribute('aria-current', k === pmIdx));
+  $('#pmPrev').disabled = pmIdx === 0; $('#pmNext').disabled = pmIdx === pmN - 1;
+}
+pmTrack.addEventListener('scroll', () => { const i = Math.round(pmTrack.scrollLeft / Math.max(1, pmTrack.clientWidth)); if (i !== pmIdx) { pmIdx = i; pmSync(); } }, { passive: true });
+$('#pmPrev').addEventListener('click', () => pmGo(pmIdx - 1));
+$('#pmNext').addEventListener('click', () => pmGo(pmIdx + 1));
+function pmOpen(key, opener) {
+  const p = PROJECTS[key]; if (!p) return;
+  pmOpener = opener;
+  $('#pmMeta').textContent = p.meta; $('#pmTitle').textContent = p.title; $('#pmLead').textContent = p.lead;
+  $('#pmGal').style.background = p.bg;
+  const list = $('#pmList'); list.textContent = '';
+  p.list.forEach((t) => { const li = document.createElement('li'); li.innerHTML = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.25 4.25L19 7"/></svg>'; const sp = document.createElement('span'); sp.textContent = t; li.append(sp); list.append(li); });
+  const tags = $('#pmTags'); tags.textContent = ''; p.tags.forEach((t) => { const s = document.createElement('span'); s.textContent = t; tags.append(s); });
+  const link = $('#pmLink'); link.hidden = !p.link; if (p.link) { link.href = p.link; $('#pmLinkText').textContent = p.linkText || 'Открыть'; }
+  pmTrack.textContent = ''; pmDots.textContent = '';
+  p.shots.forEach(([f, cap, kind], k) => {
+    const sl = document.createElement('figure'); sl.className = 'pm-slide'; sl.style.margin = '0';
+    const fr = document.createElement('div'); fr.className = kind === 'd' ? 'pm-desk' : 'pm-phone';
+    const im = document.createElement('img'); im.src = 'img/projects/' + f + '.webp'; im.alt = p.title + ': ' + cap; im.decoding = 'async'; if (k) im.loading = 'lazy';
+    fr.append(im); sl.append(fr); pmTrack.append(sl);
+    const d = document.createElement('button'); d.type = 'button'; d.setAttribute('aria-label', cap); d.addEventListener('click', () => pmGo(k)); pmDots.append(d);
+  });
+  pmN = p.shots.length; pmIdx = 0;
+  pmo.hidden = false; root.style.overflow = 'hidden';
+  requestAnimationFrame(() => { pmo.classList.add('show'); pmGo(0, false); $('#pmX').focus(); });
+}
+function pmClose() {
+  pmo.classList.remove('show'); root.style.overflow = '';
+  setTimeout(() => { pmo.hidden = true; }, 300);
+  if (pmOpener) pmOpener.focus({ preventScroll: true });
+}
+$$('.pj-open').forEach((b) => b.addEventListener('click', () => pmOpen(b.dataset.project, b)));
+$('#pmX').addEventListener('click', pmClose);
+pmo.addEventListener('click', (e) => { if (e.target === pmo) pmClose(); });
+document.addEventListener('keydown', (e) => {
+  if (pmo.hidden) return;
+  if (e.key === 'Escape') { e.preventDefault(); pmClose(); }
+  else if (e.key === 'ArrowRight') { e.preventDefault(); pmGo(pmIdx + 1); }
+  else if (e.key === 'ArrowLeft') { e.preventDefault(); pmGo(pmIdx - 1); }
+  else if (e.key === 'Tab') {
+    const f = $$('button:not([disabled]), a[href]:not([hidden]), [tabindex="0"]', pmo).filter((x) => x.offsetParent !== null);
+    if (!f.length) return;
+    const first = f[0], last = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  }
+});
+addEventListener('resize', () => { if (!pmo.hidden) pmGo(pmIdx, false); });
 
 /* init */
 setTheme(store.get('kd-theme') === 'light' ? 'light' : 'dark');
