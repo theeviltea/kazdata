@@ -218,6 +218,8 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stro
 .btn:active{translate:0 0;transition-duration:.1s}
 .nav{gap:4px 6px}.nav a{position:relative;padding:8px 12px;border-radius:999px;transition:color .2s,background-color .25s}
 .nav a:hover{background:var(--tile)}
+.nav a{display:inline-grid;justify-items:center}.nav a[aria-current=true]{font-weight:600}
+.nav a::before{content:attr(data-t);font-weight:600;height:0;overflow:hidden;visibility:hidden}
 .nav a::after{content:"";position:absolute;left:50%;bottom:1px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--acc);box-shadow:0 0 8px var(--acc);opacity:0;transform:translateY(4px);transition:opacity .3s,transform .3s var(--spr)}
 .nav a[aria-current=true]::after{opacity:1;transform:none}
 .logo svg{transition:transform .6s var(--spr),filter .4s}.logo:hover svg:first-child{transform:rotate(-8deg) scale(1.06);filter:drop-shadow(0 0 12px rgba(2,146,236,.55))}
@@ -767,6 +769,7 @@ function setCurrent(i) {
 }
 
 /* navigation */
+$$('.nav a').forEach((a) => { a.dataset.t = a.textContent; });
 function go(i, smooth = true) {
   i = clamp(+i, 0, N - 1);
   if (flat) { S[i].sc.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto' }); return; }
