@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KazData Solutions</title>
+<meta name="description" content="KazData Solutions — мобильные приложения, веб-платформы, CRM и AI-решения для бизнеса. Казахстан, работаем по всему миру.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Science+Gothic:wdth,wght@50..200,100..900&family=Tektur:wdth,wght@75..100,400..900&family=Unbounded:wght@400..800&family=Martian+Mono:wdth,wght@75..112.5,100..800&family=Handjet:wght@100..900&family=Dela+Gothic+One&family=Geologica:wght@500;600;700&family=Onest:wght@400..700&family=Manrope:wght@400..700&family=Golos+Text:wght@400..600&family=Inter:wght@400..600&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: уверенная инженерная студия, спокойный тон, без шума
+IDEA: полёт камеры сквозь цифровое пространство — каждая сцена собирается из глубины и разлетается мимо зрителя
+PICTURE: поле летящих «пикселей» из знака KazData + перспективная сетка, сцены из отдельных деталей
+COLOUR and TYPE: брендовый синий #0292EC и градиенты логотипа на ночном #07090D / светлом #F5F7FA; шрифт меняется пресетами
+LAYOUT: фиксированная 3D-сцена поверх длинной дорожки скролла; на телефоне и при reduced motion — обычная лента секций
+*/
+:root,[data-theme=dark]{color-scheme:dark;--bg:#07090D;--card:#0C1016;--tile:#121820;--float:#10161E;--line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.16);--lines:rgba(255,255,255,.06);--text:#EEF2F6;--head:#FFFFFF;--muted:#A3ADBA;--muted2:#8B95A3;--faint:#6A7481;--chip:#DDE3EA;--hdr:rgba(7,9,13,.55);--acc:#0292EC;--acct:#2BA9F7;--accsoft:rgba(2,146,236,.14);--btn:#0270E0;--ok:#3DDC97;--grad:linear-gradient(120deg,#01C8FE,#0292EC 55%,#0270E0);--sh:0 40px 80px rgba(0,0,0,.45);--fsh:0 16px 32px rgba(0,0,0,.4);--logo:#FFFFFF}
+[data-theme=light]{color-scheme:light;--bg:#F5F7FA;--card:#FFFFFF;--tile:#F0F4F8;--float:#FFFFFF;--line:rgba(3,33,70,.10);--line2:rgba(3,33,70,.18);--lines:rgba(3,33,70,.07);--text:#1B2A3D;--head:#032146;--muted:#4F5F73;--muted2:#5D6B7D;--faint:#738296;--chip:#1B2A3D;--hdr:rgba(245,247,250,.7);--acc:#0292EC;--acct:#0270E0;--accsoft:rgba(2,146,236,.10);--btn:#0270E0;--ok:#12A866;--grad:linear-gradient(120deg,#028FFA,#0270E0 55%,#0150DC);--sh:0 30px 60px rgba(3,33,70,.10);--fsh:0 14px 28px rgba(3,33,70,.12);--logo:#032146}
+:root{--fd:'Science Gothic',sans-serif;--fb:Onest,sans-serif;--fm:'Martian Mono',monospace;--fdw:700;--fdt:none;--fds:1;--fdls:-.01em;--wd:150}
+*{box-sizing:border-box;min-width:0}
+html{scroll-snap-type:y proximity;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 var(--fb);overflow-x:clip;-webkit-font-smoothing:antialiased;transition:background-color .5s,color .5s}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:8px}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.disp{font-family:var(--fd);font-weight:var(--fdw);text-transform:var(--fdt);letter-spacing:var(--fdls);font-variation-settings:'wdth' var(--wd);color:var(--head);margin:0;line-height:1.02;text-wrap:balance}
+.h1{font-size:calc(clamp(38px,min(5.2vw,8.4vh),82px)*var(--fds))}
+.h2{font-size:calc(clamp(30px,min(3.8vw,6.6vh),58px)*var(--fds))}
+.h3{font-size:calc(clamp(18px,min(1.7vw,2.8vh),24px)*var(--fds));line-height:1.15}
+.w{display:inline-block;will-change:transform}
+.grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.mono{font-family:var(--fm);font-size:12px;letter-spacing:.02em}
+.kick{font-family:var(--fm);font-size:13px;color:var(--acct)}
+.muted{color:var(--muted)}
+/* header */
+.top{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:14px max(4vw,16px);background:var(--hdr);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--lines)}
+.logo{display:flex;align-items:center;gap:12px;color:var(--logo)}
+.logo svg{height:28px;width:auto}.logo svg+svg{height:20px}
+.nav{display:flex;gap:4px 26px;font-size:15px;color:var(--muted)}
+.nav a{transition:color .2s}.nav a:hover,.nav a[aria-current=true]{color:var(--head)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;background:var(--btn);color:#fff;font-weight:600;font-size:16px;border:1px solid transparent;transition:transform .25s,background-color .25s;white-space:nowrap}
+.btn:hover{background:#0262C7}
+.btn.sm{min-height:44px;padding:0 18px;font-size:15px}
+.btn.ghost{background:transparent;color:var(--head);border-color:var(--line2);font-weight:500}.btn.ghost:hover{border-color:var(--acc)}
+/* warp + stage */
+#warp{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+#stage{position:fixed;inset:0;z-index:1;pointer-events:none}
+.scene{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:88px 0 44px;perspective:1100px;perspective-origin:50% 48%;visibility:hidden}
+.scene.on{visibility:visible}.scene.act{pointer-events:auto}
+.fit{width:100%;display:flex;justify-content:center;transform:scale(var(--fit,1));transform-style:preserve-3d}
+.inner{position:relative;width:min(1240px,100%);padding:0 max(4vw,20px);transform-style:preserve-3d}
+#track{position:relative;z-index:0;pointer-events:none}
+.snap{position:absolute;left:0;width:1px;height:1px;scroll-snap-align:start}
+[data-p=bg]{transform:translateZ(-4px)}[data-p=bg2]{transform:translateZ(-8px)}
+.corner{position:absolute;width:22px;height:22px;border:0 solid var(--acc);opacity:.7;pointer-events:none}
+.corner.tl{left:0;top:-36px;border-width:1.5px 0 0 1.5px}.corner.tr{right:0;top:-36px;border-width:1.5px 1.5px 0 0}
+.corner.bl{left:0;bottom:-36px;border-width:0 0 1.5px 1.5px}.corner.br{right:0;bottom:-36px;border-width:0 1.5px 1.5px 0}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:56px;align-items:center}
+.stack{display:flex;flex-direction:column;gap:clamp(16px,2.6vh,26px)}
+.pill{align-self:flex-start;display:inline-flex;align-items:center;gap:10px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;font-family:var(--fm);font-size:12px;color:var(--muted);background:var(--card)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--acc);animation:pulse 1.8s ease-out infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(2,146,236,.55)}100%{box-shadow:0 0 0 12px rgba(2,146,236,0)}}
+.lead{margin:0;max-width:560px;font-size:clamp(16px,2.2vh,19px);line-height:1.6;color:var(--muted)}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+.badges{display:flex;flex-wrap:wrap;gap:10px 24px;margin:0;padding:0;list-style:none;font-size:14px;color:var(--muted)}
+.badges li{display:inline-flex;align-items:center;gap:8px}.badges b{color:var(--head);font-weight:600}.badges svg{color:var(--acc)}
+.dash{position:relative;display:flex;flex-direction:column;gap:12px;padding:20px}
+.dash-bg{position:absolute;inset:0;background:var(--card);border:1px solid var(--line);border-radius:24px;box-shadow:var(--sh)}
+.dash-top{display:flex;justify-content:space-between;align-items:center;color:var(--muted2)}
+.dots{display:flex;gap:6px}.dots i{width:10px;height:10px;border-radius:50%;background:var(--line2)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tile{background:var(--tile);border-radius:16px;padding:14px 16px}
+.tile .l{font-size:13px;color:var(--muted2)}
+.big{display:flex;align-items:baseline;gap:8px;margin-top:4px}.big b{font-family:var(--fd);font-variation-settings:'wdth' var(--wd);font-size:clamp(22px,3.4vh,30px);font-weight:600;color:var(--head)}.big span{font-size:13px;font-weight:600;color:var(--acct)}
+.bars{display:flex;align-items:flex-end;gap:7px;height:clamp(70px,13vh,128px);margin-top:12px}
+.bars i{flex:1;border-radius:6px 6px 3px 3px;background:var(--acc);transform-origin:bottom;animation:bar 1.3s cubic-bezier(.2,.7,.2,1) both}
+@keyframes bar{from{transform:scaleY(.08)}}
+.flat-row{display:flex;align-items:center;gap:10px}.flat-row b{margin-left:auto;color:var(--head);font-weight:600}
+.okdot{width:8px;height:8px;border-radius:50%;background:var(--ok)}
+.fl{position:absolute;z-index:2}.fl.a{top:-22px;right:-14px}.fl.b{bottom:-24px;left:-18px}
+.fl span{display:flex;align-items:center;gap:8px;padding:10px 14px;background:var(--float);border:1px solid var(--line);border-radius:14px;font-size:13px;color:var(--text);box-shadow:var(--fsh);animation:float 5s ease-in-out infinite}
+.fl.b span{animation-duration:6s;animation-delay:1s}.fl.a svg{color:var(--acc)}.fl.b svg{color:var(--ok)}
+@keyframes float{50%{transform:translateY(-10px)}}
+.ring{position:absolute;left:50%;top:50%;width:540px;height:540px;margin:-270px 0 0 -270px;border:1px dashed rgba(2,146,236,.3);border-radius:50%;pointer-events:none}
+.ring i{position:absolute;inset:0;border-radius:50%;animation:spin 60s linear infinite;border:inherit;border-color:transparent;border-top-color:rgba(2,146,236,.6)}
+@keyframes spin{to{transform:rotate(360deg)}}
+/* sections */
+.head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 40px;margin-bottom:clamp(20px,4vh,40px)}
+.head .stack{gap:14px;max-width:700px}
+.sub{margin:0;max-width:420px;font-size:16px;line-height:1.6;color:var(--muted)}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(18px,3vh,28px);transition:border-color .3s}
+.card:hover{border-color:rgba(2,146,236,.45)}
+.svc{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 20px;align-items:start}
+.ico{grid-row:span 3;display:flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:16px;background:var(--accsoft);color:var(--acct)}
+.ico svg{width:26px;height:26px}
+.svc p{margin:0;font-size:15px;line-height:1.55;color:var(--muted)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.tags span{padding:4px 10px;border-radius:999px;border:1px solid var(--line);font-size:12px;color:var(--muted)}
+.num{position:absolute;top:22px;right:24px;font-family:var(--fm);font-size:12px;color:var(--faint)}
+.split{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:56px;align-items:center}
+.stats{display:flex;gap:40px;padding-top:8px}
+.stat b{display:block;font-family:var(--fd);font-variation-settings:'wdth' var(--wd);font-weight:var(--fdw);font-size:calc(clamp(36px,6vh,54px)*var(--fds));line-height:1.05;color:var(--head)}
+.stat span{font-size:14px;color:var(--muted)}
+.ap{display:flex;gap:22px;padding:clamp(16px,3vh,26px) 0;border-top:1px solid var(--line)}
+.ap .ico{grid-row:auto;border-radius:50%;background:transparent;border:1px solid var(--line2)}
+.ap p{margin:6px 0 0;color:var(--muted);line-height:1.6}
+.steps{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
+.line{position:absolute;left:0;right:0;top:27px;height:1px;background:linear-gradient(90deg,var(--acc),transparent)}
+.step .n{display:flex;align-items:center;justify-content:center;width:56px;height:56px;border-radius:50%;background:var(--bg);border:1px solid var(--acc);font-family:var(--fm);font-size:14px;color:var(--acct)}
+.step .h3{margin:20px 0 10px}.step p{margin:0;color:var(--muted);line-height:1.6;font-size:15px}
+.techs{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px}
+.panel{position:relative;padding:clamp(20px,3.6vh,34px)}
+.panel-bg{position:absolute;inset:0;background:var(--card);border:1px solid var(--line);border-radius:24px}
+.panel .h2{font-size:calc(clamp(24px,4vh,36px)*var(--fds));margin:10px 0 18px}
+.grp{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;padding:10px 0;border-top:1px solid var(--lines)}
+.grp>.mono{width:88px;color:var(--muted2)}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:12px;border:1px solid var(--line);background:var(--tile);font-size:15px;color:var(--chip)}
+.chip i{width:6px;height:6px;border-radius:50%;background:var(--acc)}
+.inds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.inds .chip{padding:16px;font-family:var(--fd);font-variation-settings:'wdth' var(--wd);font-size:17px;font-weight:500}
+.faqs{display:flex;flex-direction:column;gap:10px}
+.faq{background:var(--card);border:1px solid var(--line);border-radius:20px;transition:border-color .3s}
+.faq.open{border-color:rgba(2,146,236,.5)}
+.faq button{all:unset;box-sizing:border-box;width:100%;min-height:62px;padding:16px 22px;display:flex;align-items:center;gap:18px;cursor:pointer;border-radius:20px}
+.faq button:focus-visible{outline:2px solid var(--acc)}
+.faq .q{flex:1;font-family:var(--fd);font-variation-settings:'wdth' calc(var(--wd) * .8);font-size:calc(18px*var(--fds));font-weight:500;color:var(--head);text-transform:var(--fdt)}
+.pm{display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;border:1px solid var(--line2);color:var(--acct);transition:transform .35s}
+.faq.open .pm{transform:rotate(45deg)}
+.faq .a{display:none;margin:0;padding:0 22px 20px 62px;color:var(--muted);line-height:1.65}.faq.open .a{display:block}
+.cta{position:relative;padding:clamp(28px,6vh,64px) clamp(24px,5vw,64px)}
+.cta-bg{position:absolute;inset:0;border-radius:32px;background:var(--card);border:1px solid var(--line);overflow:hidden}
+.cta-bg i{position:absolute;right:-160px;top:-160px;width:480px;height:480px;border:1px dashed rgba(2,146,236,.3);border-radius:50%;animation:spin 50s linear infinite}
+.cta-in{position:relative;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:40px;align-items:end}
+.contact{display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:18px;background:var(--tile);border:1px solid var(--line)}
+.contact svg{color:var(--acct);width:22px;height:22px}.contact small{display:block;font-size:13px;color:var(--muted2)}.contact b{font-size:17px;color:var(--head)}
+.foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px;margin-top:clamp(24px,5vh,48px);font-size:14px;color:var(--muted2)}
+.foot .logo svg{height:64px}
+/* HUD */
+.rail{position:fixed;right:max(2vw,14px);top:50%;transform:translateY(-50%);z-index:15;display:flex;flex-direction:column;gap:6px}
+.rail button{all:unset;cursor:pointer;display:flex;align-items:center;justify-content:flex-end;gap:10px;height:28px;font-family:var(--fm);font-size:11px;color:transparent;transition:color .3s}
+.rail button i{width:8px;height:8px;border-radius:2px;border:1px solid var(--line2);transition:all .3s}
+.rail button:hover,.rail button[aria-current=true]{color:var(--muted)}
+.rail button[aria-current=true] i{background:var(--acc);border-color:var(--acc);transform:scale(1.25)}
+.rail button:focus-visible{outline:2px solid var(--acc)}
+.hud{position:fixed;right:max(4vw,16px);bottom:18px;z-index:15;display:flex;align-items:center;gap:12px;font-family:var(--fm);font-size:12px;color:var(--muted2)}
+.hud .bar{width:120px;height:2px;background:var(--line)}.hud .bar b{display:block;height:100%;width:0;background:var(--acc)}
+.hud #hudName{color:var(--text)}
+.hint{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:15;display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);transition:opacity .4s;pointer-events:none}
+.hint svg{animation:nudge 1.6s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateY(4px)}}
+.dock{position:fixed;left:max(4vw,16px);bottom:14px;z-index:25;display:flex;align-items:center;gap:6px;padding:6px;border-radius:999px;background:var(--hdr);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line)}
+.dock>span{padding:0 8px 0 10px;font-family:var(--fm);font-size:11px;color:var(--muted2)}
+.dbtn{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border-radius:999px;border:0;background:var(--tile);cursor:pointer;font-size:13px;color:var(--text)}
+.dbtn b{font-weight:600;color:var(--head)}
+.menu{position:absolute;left:0;bottom:calc(100% + 10px);width:300px;padding:8px;border-radius:18px;background:var(--card);border:1px solid var(--line);box-shadow:var(--sh)}
+.menu button{all:unset;box-sizing:border-box;width:100%;display:flex;flex-direction:column;gap:2px;padding:10px 12px;border-radius:12px;cursor:pointer}
+.menu button:hover,.menu button[aria-checked=true]{background:var(--tile)}
+.menu button:focus-visible{outline:2px solid var(--acc)}
+.menu b{font-size:18px;color:var(--head);font-weight:600}.menu small{font-size:12px;color:var(--muted2)}
+/* flat mode: phones and reduced motion */
+.flat html,html.flat{scroll-snap-type:none}
+.flat #stage{position:relative;inset:auto;pointer-events:auto}
+.flat .scene{position:relative;inset:auto;visibility:visible;padding:96px 0 24px;perspective:none}
+.flat .fit{transform:none}
+.flat #track,.flat .rail,.flat .hint,.flat .corner{display:none}
+.flat [data-p]{transition:opacity .7s,transform .7s cubic-bezier(.2,.7,.2,1)}
+.flat .scene:not(.in) [data-p]{opacity:0;transform:translateY(24px)}
+@media (max-width:1000px){.nav{display:none}}
+@media (max-width:760px){.hero,.split,.cta-in,.techs{grid-template-columns:minmax(0,1fr)}.g2{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.line{display:none}.ring{display:none}.hud{display:none}.logo svg+svg{display:none}.fl.a{right:0}.fl.b{left:0}.faq .a{padding-left:22px}.top .btn.sm{padding:0 14px}}
+@media (max-width:460px){.steps,.inds{grid-template-columns:minmax(0,1fr)}.dock>span{display:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+<a class="logo" href="#top" data-go="0" aria-label="KazData Solutions — в начало">%%LOGO_HEADER%%</a>
+<nav class="nav" aria-label="Основное меню">
+<a href="#services" data-go="1">Услуги</a><a href="#approach" data-go="2">Подход</a><a href="#process" data-go="3">Процесс</a><a href="#tech" data-go="4">Технологии</a><a href="#faq" data-go="5">FAQ</a><a href="#contacts" data-go="6">Контакты</a>
+</nav>
+<a class="btn sm" href="#contacts" data-go="6">Обсудить проект<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.75 12h14.5M13 5.75 19.25 12 13 18.25"/></svg></a>
+</header>
+
+<canvas id="warp" aria-hidden="true"></canvas>
+
+<main id="stage">
+
+<section class="scene" data-key="top" data-name="Главная" aria-label="Главная">
+<div class="fit"><div class="inner hero">
+<div class="stack">
+<div class="pill" data-p><span class="dot"></span>Digital product engineering · Казахстан</div>
+<h1 class="disp h1" data-split>Приложения и сайты, <span class="grad">которые растят</span> ваш бизнес</h1>
+<p class="lead" data-p>Мобильные приложения, веб-платформы, CRM и AI-решения для бизнеса. Проектируем и разрабатываем от идеи до запуска — и остаёмся на поддержке.</p>
+<div class="row"><a class="btn" href="#contacts" data-go="6" data-p>Рассчитать проект<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.75 12h14.5M13 5.75 19.25 12 13 18.25"/></svg></a><a class="btn ghost" href="#services" data-go="1" data-p>Смотреть решения</a></div>
+<ul class="badges">
+<li data-p><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.25 4.25L19 7"/></svg><span><b>Полный цикл</b> от аналитики до поддержки</span></li>
+<li data-p><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.25 4.25L19 7"/></svg><span><b>iOS / Android</b> мобильная разработка</span></li>
+<li data-p><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.25 4.25L19 7"/></svg><span><b>Web / AI</b> сложные интеграции</span></li>
+</ul>
+</div>
+<div class="dash">
+<div class="ring" data-p="bg2" aria-hidden="true"><i></i></div>
+<div class="dash-bg" data-p="bg"></div>
+<div class="dash-top" data-p><div class="dots"><i></i><i></i><i></i></div><span class="mono">пример дашборда · live</span></div>
+<div class="two">
+<div class="tile" data-p><div class="l">Активные пользователи</div><div class="big"><b>24.8K</b><span>+18.4%</span></div></div>
+<div class="tile" data-p><div class="l">Конверсия</div><div class="big"><b>12.6%</b><span>+4.2%</span></div></div>
+</div>
+<div class="tile" data-p><div class="flat-row l"><span>Рост аудитории</span><span class="mono" style="margin-left:auto">12 нед.</span></div><div class="bars" id="bars"></div></div>
+<div class="two">
+<div class="tile flat-row" data-p><span class="okdot"></span><span class="l">Uptime</span><b>99.98%</b></div>
+<div class="tile flat-row" data-p><span class="l">MVP</span><b>8–12 недель</b></div>
+</div>
+<div class="fl a" data-p aria-hidden="true"><span><svg class="i" viewBox="0 0 24 24"><path d="M10 3.5l1.6 4.4a2 2 0 0 0 1.2 1.2l4.4 1.6-4.4 1.6a2 2 0 0 0-1.2 1.2L10 17.9l-1.6-4.4a2 2 0 0 0-1.2-1.2l-4.4-1.6 4.4-1.6a2 2 0 0 0 1.2-1.2Z M18.5 14.5v5M16 17h5"/></svg>AI-ассистент подключён</span></div>
+<div class="fl b" data-p aria-hidden="true"><span><svg class="i" viewBox="0 0 24 24"><path d="M5 12.5l4.25 4.25L19 7"/></svg>Релиз в App Store</span></div>
+</div>
+</div></div>
+</section>
+
+<section class="scene" data-key="services" data-name="Услуги" aria-label="Услуги">
+<div class="fit"><div class="inner">
+<div class="head"><div class="stack"><span class="kick" data-p>01 — Услуги</span><h2 class="disp h2" data-split>Строим цифровые продукты под ключ</h2></div><p class="sub" data-p>Одна команда закрывает весь цикл: аналитику, дизайн, разработку, запуск и поддержку.</p></div>
+<div class="g2">
+<article class="card svc" data-p><span class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2.75h8a2.25 2.25 0 0 1 2.25 2.25v14A2.25 2.25 0 0 1 16 21.25H8A2.25 2.25 0 0 1 5.75 19V5A2.25 2.25 0 0 1 8 2.75Z M11 18h2"/></svg></span><h3 class="disp h3">Мобильные приложения</h3><p>iOS и Android на React Native или Flutter. Публикация в App Store и Google Play, push, платежи, геолокация.</p><div class="tags"><span>iOS</span><span>Android</span><span>Push</span><span>Платежи</span></div><span class="num">/01</span></article>
+<article class="card svc" data-p><span class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.25a9.25 9.25 0 1 0 0-18.5 9.25 9.25 0 0 0 0 18.5Z M2.75 12h18.5 M12 2.75c2.4 2.5 3.6 5.6 3.6 9.25s-1.2 6.75-3.6 9.25 M12 2.75C9.6 5.25 8.4 8.35 8.4 12s1.2 6.75 3.6 9.25"/></svg></span><h3 class="disp h3">Сайты и веб-платформы</h3><p>Корпоративные сайты, маркетплейсы, личные кабинеты, SaaS и B2B-платформы, админ-панели, high-load.</p><div class="tags"><span>Next.js</span><span>SaaS</span><span>B2B</span><span>High-load</span></div><span class="num">/02</span></article>
+<article class="card svc" data-p><span class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3.5l1.6 4.4a2 2 0 0 0 1.2 1.2l4.4 1.6-4.4 1.6a2 2 0 0 0-1.2 1.2L10 17.9l-1.6-4.4a2 2 0 0 0-1.2-1.2l-4.4-1.6 4.4-1.6a2 2 0 0 0 1.2-1.2Z M18.5 14.5v5 M16 17h5"/></svg></span><h3 class="disp h3">AI и автоматизация</h3><p>AI-ассистенты и интеграции LLM. Автоматизируем продажи, поддержку, аналитику и документооборот.</p><div class="tags"><span>LLM</span><span>AI-ассистенты</span><span>Автоматизация</span></div><span class="num">/03</span></article>
+<article class="card svc" data-p><span class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.75 4.75h10.5a2 2 0 0 1 2 2v1.5a2 2 0 0 1-2 2H6.75a2 2 0 0 1-2-2v-1.5a2 2 0 0 1 2-2Z M6.75 13.75h10.5a2 2 0 0 1 2 2v1.5a2 2 0 0 1-2 2H6.75a2 2 0 0 1-2-2v-1.5a2 2 0 0 1 2-2Z M8 7.5h.01 M8 16.5h.01 M11.5 7.5h4 M11.5 16.5h4"/></svg></span><h3 class="disp h3">Backend и интеграции</h3><p>API и микросервисы, интеграции с CRM, ERP и платёжными системами, облако, DevOps.</p><div class="tags"><span>API</span><span>CRM / ERP</span><span>DevOps</span><span>Cloud</span></div><span class="num">/04</span></article>
+</div>
+</div></div>
+</section>
+
+<section class="scene" data-key="approach" data-name="Подход" aria-label="Подход">
+<div class="fit"><div class="inner split">
+<div class="stack">
+<span class="kick" data-p>02 — Подход</span>
+<h2 class="disp h2" data-split>Прозрачная разработка. <span class="grad">Измеримый результат.</span></h2>
+<p class="lead" data-p>Вы всегда знаете, что сделано, что в работе и сколько это стоит. Мы думаем о метриках продукта, а не только о задачах в трекере.</p>
+<div class="stats"><div class="stat" data-p><b class="grad">8–12</b><span>недель до запуска MVP</span></div><div class="stat" data-p><b>360°</b><span>от аналитики до поддержки</span></div></div>
+</div>
+<div>
+<div class="ap" data-p><span class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.75 12S6 5.75 12 5.75 21.25 12 21.25 12 18 18.25 12 18.25 2.75 12 2.75 12Z M12 14.75a2.75 2.75 0 1 0 0-5.5 2.75 2.75 0 0 0 0 5.5Z"/></svg></span><div><h3 class="disp h3">Прозрачность</h3><p>Понятный план, регулярные демо и контроль бюджета на каждом этапе.</p></div></div>
+<div class="ap" data-p><span class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.75 20.25h16.5 M6.5 16.5l4-4.5 3 2.5 5-6 M15 8.5h3.5V12"/></svg></span><div><h3 class="disp h3">Фокус на метриках</h3><p>Решения принимаем от продуктовых метрик и бизнес-результата, а не от списка фич.</p></div></div>
+<div class="ap" data-p><span class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.25 21 8l-9 4.75L3 8Z M3 12l9 4.75L21 12 M3 16l9 4.75L21 16"/></svg></span><div><h3 class="disp h3">Архитектура на вырост</h3><p>Закладываем масштабирование: рост нагрузки, команды и функциональности.</p></div></div>
+</div>
+</div></div>
+</section>
+
+<section class="scene" data-key="process" data-name="Процесс" aria-label="Процесс">
+<div class="fit"><div class="inner">
+<div class="head"><div class="stack"><span class="kick" data-p>03 — Процесс</span><h2 class="disp h2" data-split>Четыре этапа от идеи до релиза</h2></div></div>
+<div class="steps">
+<div class="line" data-p></div>
+<div class="step" data-p><span class="n">01</span><h3 class="disp h3">Аналитика</h3><p>Разбираем цели, пользователей и сценарии. Фиксируем требования и оценку.</p></div>
+<div class="step" data-p><span class="n">02</span><h3 class="disp h3">Проектирование</h3><p>Архитектура, прототип и UI-дизайн, согласованные до старта разработки.</p></div>
+<div class="step" data-p><span class="n">03</span><h3 class="disp h3">Разработка</h3><p>Короткие итерации с регулярными демо — вы видите прогресс каждую неделю.</p></div>
+<div class="step" data-p><span class="n">04</span><h3 class="disp h3">Запуск</h3><p>Тестирование, публикация в сторах и на серверах, дальнейшая поддержка.</p></div>
+</div>
+</div></div>
+</section>
+
+<section class="scene" data-key="tech" data-name="Технологии" aria-label="Технологии и отрасли">
+<div class="fit"><div class="inner techs">
+<div class="panel">
+<div class="panel-bg" data-p="bg"></div>
+<span class="kick" data-p>04 — Технологии</span>
+<h2 class="disp h2" data-split>Проверенный стек</h2>
+<div class="grp"><span class="mono" data-p>Mobile</span><span class="chip" data-p>React Native</span><span class="chip" data-p>Flutter</span></div>
+<div class="grp"><span class="mono" data-p>Web</span><span class="chip" data-p>React</span><span class="chip" data-p>Next.js</span></div>
+<div class="grp"><span class="mono" data-p>Backend</span><span class="chip" data-p>Node.js</span><span class="chip" data-p>Python</span><span class="chip" data-p>Laravel</span></div>
+<div class="grp"><span class="mono" data-p>Data</span><span class="chip" data-p>PostgreSQL</span><span class="chip" data-p>MongoDB</span></div>
+<div class="grp"><span class="mono" data-p>Cloud</span><span class="chip" data-p>Docker</span><span class="chip" data-p>AWS</span><span class="chip" data-p>Firebase</span></div>
+</div>
+<div class="panel">
+<div class="panel-bg" data-p="bg"></div>
+<span class="kick" data-p>Отрасли</span>
+<h2 class="disp h2" data-split>С кем работаем</h2>
+<div class="inds"><span class="chip" data-p><i></i>FinTech</span><span class="chip" data-p><i></i>E-commerce</span><span class="chip" data-p><i></i>Logistics</span><span class="chip" data-p><i></i>Enterprise</span><span class="chip" data-p><i></i>HealthTech</span><span class="chip" data-p><i></i>EdTech</span></div>
+</div>
+</div></div>
+</section>
+
+<section class="scene" data-key="faq" data-name="FAQ" aria-label="Частые вопросы">
+<div class="fit"><div class="inner split" style="align-items:start">
+<div class="stack">
+<span class="kick" data-p>05 — FAQ</span>
+<h2 class="disp h2" data-split>Частые вопросы</h2>
+<p class="lead" data-p>Не нашли ответ? Напишите нам — ответим в мессенджере.</p>
+</div>
+<div class="faqs" id="faqs">
+<div class="faq open" data-p><button type="button" aria-expanded="true"><span class="mono">01</span><span class="q">Что влияет на стоимость?</span><span class="pm"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></button><p class="a">Количество пользовательских сценариев, сложность дизайна, интеграции, требования к нагрузке и безопасности. Точную оценку даём после короткого брифа.</p></div>
+<div class="faq" data-p><button type="button" aria-expanded="false"><span class="mono">02</span><span class="q">Сколько времени занимает MVP?</span><span class="pm"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></button><p class="a">Обычно 8–12 недель — в зависимости от объёма функций и интеграций.</p></div>
+<div class="faq" data-p><button type="button" aria-expanded="false"><span class="mono">03</span><span class="q">Приложение или веб-платформа?</span><span class="pm"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></button><p class="a">Зависит от аудитории и сценариев. Поможем выбрать на этапе аналитики, а при необходимости сделаем и то и другое на общем бэкенде.</p></div>
+<div class="faq" data-p><button type="button" aria-expanded="false"><span class="mono">04</span><span class="q">Интегрируетесь с CRM, ERP и платёжками?</span><span class="pm"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></button><p class="a">Да. Подключаем CRM, ERP, платёжные системы и внешние API, проектируем архитектуру интеграций.</p></div>
+<div class="faq" data-p><button type="button" aria-expanded="false"><span class="mono">05</span><span class="q">Поддерживаете продукт после запуска?</span><span class="pm"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></button><p class="a">Да: обновления, мониторинг, исправления и развитие продукта после релиза.</p></div>
+</div>
+</div></div>
+</section>
+
+<section class="scene" data-key="contacts" data-name="Контакты" aria-label="Контакты">
+<div class="fit"><div class="inner">
+<div class="cta">
+<div class="cta-bg" data-p="bg"><i></i></div>
+<div class="cta-in">
+<div class="stack">
+<span class="kick" data-p>06 — Контакты</span>
+<h2 class="disp h1" data-split>Есть идея? <span class="grad">Давайте посчитаем.</span></h2>
+<p class="lead" data-p>Расскажите о задаче — предложим решение, сроки и оценку бюджета.</p>
+<div class="row"><a class="btn" href="https://wa.me/77017788371" target="_blank" rel="noopener" data-p><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.25a8.25 8.25 0 1 0-7.3-4.4L3.75 20.25l4.4-.95A8.2 8.2 0 0 0 12 20.25Z"/></svg>Написать в WhatsApp</a><a class="btn ghost" href="tel:+77017788371" data-p>Позвонить</a></div>
+</div>
+<div class="stack" style="gap:12px">
+<a class="contact" href="tel:+77017788371" data-p><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.2 3.75h3.1l1.5 4-2 1.4a11 11 0 0 0 5.05 5.05l1.4-2 4 1.5v3.1a2 2 0 0 1-2.1 2A16.25 16.25 0 0 1 3.2 5.85a2 2 0 0 1 2-2.1Z"/></svg><span><small>Телефон</small><b>+7 701 778 83 71</b></span></a>
+<a class="contact" href="mailto:ab@kazdata.tech" data-p><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.75 5.75h12.5a2 2 0 0 1 2 2v8.5a2 2 0 0 1-2 2H5.75a2 2 0 0 1-2-2v-8.5a2 2 0 0 1 2-2Z M4 7l8 6 8-6"/></svg><span><small>Почта</small><b>ab@kazdata.tech</b></span></a>
+</div>
+</div>
+</div>
+<div class="foot">
+<a class="logo" href="#top" data-go="0" aria-label="KazData Solutions — в начало" data-p>%%LOGO_FULL%%</a>
+<span data-p>Казахстан · работаем по всему миру</span>
+<span data-p>© 2026 KazData Solutions</span>
+</div>
+</div></div>
+</section>
+
+</main>
+
+<div id="track" aria-hidden="true"></div>
+<nav class="rail" id="rail" aria-label="Сцены"></nav>
+<div class="hud" aria-hidden="true"><span><span id="hudN">01</span> / <span id="hudT">07</span></span><span id="hudName">Главная</span><span class="bar"><b id="hudBar"></b></span></div>
+<div class="hint" id="hint" aria-hidden="true">Листайте — летим дальше<svg class="i" viewBox="0 0 24 24"><path d="M6 9.5l6 6 6-6"/></svg></div>
+
+<div class="dock" id="dock">
+<span>Превью</span>
+<button class="dbtn" id="themeBtn" type="button" aria-label="Переключить тему"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.8 6.8 0 0 0 10.7 10.7Z"/></svg><span id="themeLbl">Тёмная</span></button>
+<div style="position:relative">
+<button class="dbtn" id="fontBtn" type="button" aria-haspopup="true" aria-expanded="false">Шрифт: <b id="fontLbl">A · Warp</b></button>
+<div class="menu" id="fontMenu" role="menu" hidden></div>
+</div>
+</div>
+
+<script>
+{
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const root = document.documentElement;
+const store = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
+
+const FONTS = {
+  A: { name: 'Warp', note: 'Science Gothic + Onest', d: "'Science Gothic', sans-serif", b: 'Onest, sans-serif', m: "'Martian Mono', monospace", w: 700, t: 'none', s: 1, ls: '-0.01em', wd: [150, 200, 55] },
+  B: { name: 'Интерфейс', note: 'Tektur + Onest', d: 'Tektur, sans-serif', b: 'Onest, sans-serif', m: "'Martian Mono', monospace", w: 700, t: 'none', s: 1, ls: '-0.01em', wd: [100, 100, 75] },
+  C: { name: 'Орбита', note: 'Unbounded + Manrope', d: 'Unbounded, sans-serif', b: 'Manrope, sans-serif', m: "'Martian Mono', monospace", w: 600, t: 'none', s: .84, ls: '-0.02em', wd: null },
+  D: { name: 'Код', note: 'Martian Mono + Golos Text', d: "'Martian Mono', monospace", b: "'Golos Text', sans-serif", m: "'Martian Mono', monospace", w: 600, t: 'none', s: .78, ls: '-0.03em', wd: [112.5, 112.5, 75] },
+  E: { name: 'LED', note: 'Handjet + Inter', d: 'Handjet, sans-serif', b: 'Inter, sans-serif', m: "'Martian Mono', monospace", w: 600, t: 'uppercase', s: 1.22, ls: '0.01em', wd: null },
+  F: { name: 'Монолит', note: 'Dela Gothic One + Onest', d: "'Dela Gothic One', sans-serif", b: 'Onest, sans-serif', m: "'Martian Mono', monospace", w: 400, t: 'none', s: .92, ls: '-0.01em', wd: null },
+  G: { name: 'Классика', note: 'Geologica + Inter (текущий)', d: 'Geologica, sans-serif', b: 'Inter, sans-serif', m: "'Martian Mono', monospace", w: 600, t: 'none', s: 1, ls: '-0.03em', wd: null }
+};
+let font = FONTS.A;
+
+/* split headings into word pieces */
+$$('[data-split]').forEach((el) => {
+  const frag = document.createDocumentFragment();
+  const add = (text, cls) => text.split(/(\s+)/).forEach((part) => {
+    if (!part) return;
+    if (/^\s+$/.test(part)) { frag.append(' '); return; }
+    const s = document.createElement('span');
+    s.className = 'w' + (cls ? ' ' + cls : '');
+    s.dataset.p = 'w';
+    s.textContent = part;
+    frag.append(s);
+  });
+  [...el.childNodes].forEach((n) => { if (n.nodeType === 3) add(n.textContent, ''); else if (n.nodeType === 1) add(n.textContent, n.className); });
+  el.textContent = '';
+  el.append(frag);
+});
+
+/* bars */
+const bars = $('#bars');
+[34, 42, 38, 50, 47, 58, 54, 66, 63, 76, 84, 96].forEach((h, i) => {
+  const b = document.createElement('i');
+  b.style.height = h + '%';
+  b.style.animationDelay = (0.5 + i * 0.07).toFixed(2) + 's';
+  b.style.opacity = i >= 10 ? 1 : i >= 6 ? .55 : .25;
+  bars.append(b);
+});
+
+/* scenes + pieces */
+const scenes = $$('.scene');
+const N = scenes.length;
+const rnd = (n) => { const x = Math.sin(n * 12.9898 + 78.233) * 43758.5453; return x - Math.floor(x); };
+scenes.forEach((sc) => {
+  const inner = $('.inner', sc);
+  ['tl', 'tr', 'bl', 'br'].forEach((c) => { const i = document.createElement('i'); i.className = 'corner ' + c; i.dataset.p = 'c'; i.setAttribute('aria-hidden', 'true'); inner.append(i); });
+});
+const S = scenes.map((sc, i) => {
+  const els = $$('[data-p]', sc);
+  els.forEach((el) => { let a = el.parentElement; while (a && a !== sc) { a.style.transformStyle = 'preserve-3d'; a = a.parentElement; } });
+  return { sc, i, key: sc.dataset.key, name: sc.dataset.name, fit: $('.fit', sc), inner: $('.inner', sc), settled: false,
+    ps: els.map((el, k) => ({ el, k, n: els.length, r: rnd(i * 97 + k * 13), r2: rnd(i * 31 + k * 7 + 5), r3: rnd(k * 3 + i * 11 + 2), w: el.dataset.p === 'w', z0: el.dataset.p === 'bg' ? -4 : el.dataset.p === 'bg2' ? -8 : 0, dx: 0, dy: 1 })) };
+});
+
+/* rail */
+const rail = $('#rail');
+S.forEach((s, i) => {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.dataset.go = i;
+  b.setAttribute('aria-label', s.name);
+  const t = document.createElement('span'); t.textContent = s.name;
+  b.append(t, document.createElement('i'));
+  rail.append(b);
+});
+$('#hudT').textContent = String(N).padStart(2, '0');
+
+/* mode */
+const mq = matchMedia('(max-width: 760px), (prefers-reduced-motion: reduce)');
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+let flat = mq.matches;
+let L = innerHeight * 1.15;
+const track = $('#track');
+const snaps = S.map(() => { const d = document.createElement('div'); d.className = 'snap'; track.append(d); return d; });
+
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const eOut = (x) => 1 - Math.pow(1 - x, 3);
+const eIn = (x) => x * x * x;
+
+function layout() {
+  root.classList.toggle('flat', flat);
+  document.body.classList.toggle('flat', flat);
+  S.forEach((s) => { s.ps.forEach((p) => { p.el.style.transform = ''; p.el.style.opacity = ''; p.el.style.fontVariationSettings = ''; }); s.settled = false; });
+  if (flat) {
+    S.forEach((s) => { s.sc.inert = false; s.fit.style.removeProperty('--fit'); });
+    track.style.height = '0px';
+    return;
+  }
+  L = innerHeight * 1.15;
+  const avail = innerHeight - 88 - 44 - 40;
+  S.forEach((s) => {
+    const h = s.inner.offsetHeight + 72;
+    s.fit.style.setProperty('--fit', Math.min(1, avail / h).toFixed(3));
+  });
+  const cx = innerWidth / 2, cy = innerHeight / 2;
+  S.forEach((s) => s.ps.forEach((p) => {
+    const r = p.el.getBoundingClientRect();
+    let dx = r.left + r.width / 2 - cx + (p.r - .5) * 240, dy = r.top + r.height / 2 - cy + (p.r2 - .5) * 200;
+    const m = Math.hypot(dx, dy) || 1;
+    p.dx = dx / m; p.dy = dy / m;
+  }));
+  track.style.height = ((N - 1) * L + innerHeight) + 'px';
+  snaps.forEach((d, i) => { d.style.top = ((i + 0.1) * L) + 'px'; });
+  force = true;
+}
+
+/* scene rendering */
+let pS = 0, intro = -0.62, introStart = 0, force = true, cur = -1;
+function renderScenes(p) {
+  S.forEach((s) => {
+    const t = p - s.i, last = s.i === N - 1;
+    const A = t < 0 ? (t + 0.62) / 0.62 : 1;
+    const E = (!last && t > 0.3) ? (t - 0.3) / 0.62 : 0;
+    const vis = A > 0 && E < 1;
+    s.sc.classList.toggle('on', vis);
+    const act = t > -0.14 && (last || t < 0.42);
+    s.sc.classList.toggle('act', act);
+    s.sc.inert = !act;
+    if (!vis) { s.settled = false; return; }
+    if (A >= 1 && E <= 0) { if (s.settled && !force) return; s.settled = true; } else s.settled = false;
+    s.ps.forEach((q) => {
+      const d1 = (q.k / q.n) * 0.3 + q.r * 0.12;
+      const d2 = q.r2 * 0.3 + (1 - q.k / q.n) * 0.12;
+      const a = clamp((A - d1) / 0.58), e = clamp((E - d2) / 0.58);
+      const st = q.el.style;
+      let tx = 0, ty = 0, tz = q.z0, rx = 0, ry = 0, rz = 0, op = 1, wd = null;
+      if (e > 0) {
+        const k = eIn(e);
+        tx = q.dx * (260 + q.r * 560) * k; ty = q.dy * (200 + q.r2 * 420) * k; tz = q.z0 + k * (520 + q.r3 * 430);
+        rx = (q.r - .5) * 150 * k; ry = (q.r2 - .5) * 170 * k; rz = (q.r3 - .5) * 70 * k;
+        op = Math.pow(1 - k, 1.3);
+        if (font.wd && q.w) wd = font.wd[0] + (font.wd[2] - font.wd[0]) * k;
+      } else if (a < 1) {
+        const k = 1 - eOut(a);
+        tx = q.dx * (160 + q.r * 380) * k + (q.r2 - .5) * 140 * k; ty = q.dy * (120 + q.r * 300) * k; tz = q.z0 - (900 + q.r3 * 1300) * k;
+        rx = (q.r2 - .5) * 130 * k; ry = (q.r - .5) * 150 * k; rz = (q.r3 - .5) * 40 * k;
+        op = a <= 0 ? 0 : Math.min(1, a * 1.7);
+        if (font.wd && q.w) wd = font.wd[0] + (font.wd[1] - font.wd[0]) * k;
+      }
+      if (op === 1 && tz === q.z0 && !tx && !ty) { st.transform = ''; st.opacity = ''; }
+      else { st.transform = `translate3d(${tx.toFixed(1)}px,${ty.toFixed(1)}px,${tz.toFixed(1)}px) rotateX(${rx.toFixed(1)}deg) rotateY(${ry.toFixed(1)}deg) rotateZ(${rz.toFixed(1)}deg)`; st.opacity = op.toFixed(3); }
+      st.fontVariationSettings = wd === null ? '' : `'wdth' ${wd.toFixed(1)}`;
+    });
+  });
+  force = false;
+  const idx = clamp(Math.round(p - 0.2), 0, N - 1);
+  if (idx !== cur) setCurrent(idx);
+  $('#hudBar').style.width = (clamp(p / (N - 1)) * 100).toFixed(1) + '%';
+  $('#hint').style.opacity = p > 0.08 ? 0 : 1;
+}
+function setCurrent(i) {
+  cur = i;
+  $('#hudN').textContent = String(i + 1).padStart(2, '0');
+  $('#hudName').textContent = S[i].name;
+  $$('#rail button').forEach((b, k) => b.setAttribute('aria-current', k === i));
+  $$('.nav a').forEach((a) => a.setAttribute('aria-current', +a.dataset.go === i));
+}
+
+/* navigation */
+function go(i, smooth = true) {
+  i = clamp(+i, 0, N - 1);
+  if (flat) { S[i].sc.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto' }); return; }
+  scrollTo({ top: (i + 0.1) * L, behavior: smooth ? 'smooth' : 'auto' });
+}
+document.addEventListener('click', (ev) => {
+  const a = ev.target.closest('[data-go]');
+  if (!a) return;
+  ev.preventDefault();
+  go(a.dataset.go);
+});
+
+/* FAQ */
+$$('#faqs .faq').forEach((f) => {
+  $('button', f).addEventListener('click', () => {
+    const open = !f.classList.contains('open');
+    $$('#faqs .faq').forEach((o) => { o.classList.remove('open'); $('button', o).setAttribute('aria-expanded', 'false'); });
+    if (open) { f.classList.add('open'); $('button', f).setAttribute('aria-expanded', 'true'); }
+  });
+});
+
+/* theme */
+const themeLbl = $('#themeLbl');
+function setTheme(t) {
+  root.dataset.theme = t;
+  themeLbl.textContent = t === 'light' ? 'Светлая' : 'Тёмная';
+  store.set('kd-theme', t);
+  readColors();
+}
+$('#themeBtn').addEventListener('click', () => setTheme(root.dataset.theme === 'light' ? 'dark' : 'light'));
+
+/* fonts */
+const fontMenu = $('#fontMenu'), fontBtn = $('#fontBtn');
+Object.entries(FONTS).forEach(([k, f]) => {
+  const b = document.createElement('button');
+  b.type = 'button'; b.setAttribute('role', 'menuitemradio'); b.dataset.font = k;
+  const t = document.createElement('b'); t.textContent = k + ' · ' + f.name; t.style.fontFamily = f.d; t.style.fontWeight = f.w;
+  const s = document.createElement('small'); s.textContent = f.note;
+  b.append(t, s);
+  b.addEventListener('click', () => { setFont(k); toggleMenu(false); fontBtn.focus(); });
+  fontMenu.append(b);
+});
+function toggleMenu(open) { fontMenu.hidden = !open; fontBtn.setAttribute('aria-expanded', open); if (open) { const c = $('[aria-checked=true]', fontMenu) || $('button', fontMenu); c.focus(); } }
+fontBtn.addEventListener('click', () => toggleMenu(fontMenu.hidden));
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !fontMenu.hidden) { toggleMenu(false); fontBtn.focus(); } });
+document.addEventListener('pointerdown', (e) => { if (!fontMenu.hidden && !e.target.closest('#dock')) toggleMenu(false); });
+function setFont(k) {
+  font = FONTS[k] || FONTS.A;
+  const st = root.style;
+  st.setProperty('--fd', font.d); st.setProperty('--fb', font.b); st.setProperty('--fm', font.m);
+  st.setProperty('--fdw', font.w); st.setProperty('--fdt', font.t); st.setProperty('--fds', font.s); st.setProperty('--fdls', font.ls);
+  st.setProperty('--wd', font.wd ? font.wd[0] : 100);
+  $('#fontLbl').textContent = k + ' · ' + font.name;
+  $$('button', fontMenu).forEach((b) => b.setAttribute('aria-checked', b.dataset.font === k));
+  store.set('kd-font', k);
+  const fam = font.d.split(',')[0];
+  Promise.all([document.fonts.load(`${font.w} 40px ${fam}`), document.fonts.load(`400 16px ${font.b.split(',')[0]}`)]).catch(() => {}).then(() => layout());
+}
+
+/* warp field */
+const cv = $('#warp'), ctx = cv.getContext('2d');
+let W = 0, H = 0, DPR = 1, stars = [], spd = 0.1, grid = 0, col = { a: '#0292EC', b: '#FFFFFF', alpha: 1, light: false };
+function readColors() {
+  const light = root.dataset.theme === 'light';
+  col = light ? { a: '#0270E0', b: '#032146', alpha: .55, light } : { a: '#0292EC', b: '#FFFFFF', alpha: 1, light };
+}
+function resizeWarp() {
+  DPR = Math.min(2, devicePixelRatio || 1);
+  W = innerWidth; H = innerHeight;
+  cv.width = W * DPR; cv.height = H * DPR;
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  const n = Math.round(Math.min(900, W * H / 2600));
+  stars = Array.from({ length: n }, (_, i) => newStar(Math.random()));
+}
+function newStar(z) { return { x: (Math.random() - .5) * 2.4, y: (Math.random() - .5) * 2.4, z: z || 1, c: Math.random() < .55 ? 0 : 1, sq: Math.random() < .35 }; }
+function drawWarp(dt) {
+  ctx.clearRect(0, 0, W, H);
+  const cx = W / 2, cy = H * .48, f = Math.min(W, H) * .55;
+  /* floor grid */
+  const hz = cy + H * .06;
+  grid = (grid + spd * dt * .9) % 1;
+  if (grid < 0) grid += 1;
+  ctx.lineWidth = 1;
+  for (let j = 0; j < 14; j++) {
+    let z = 1 - ((j / 14 + grid) % 1);
+    if (z < .02) continue;
+    const y = hz + (H * .22) / z;
+    if (y > H) continue;
+    ctx.strokeStyle = hexA(col.a, (1 - z) * .16 * col.alpha);
+    ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
+  }
+  const g = ctx.createLinearGradient(0, hz, 0, H);
+  g.addColorStop(0, hexA(col.a, 0)); g.addColorStop(1, hexA(col.a, .14 * col.alpha));
+  ctx.strokeStyle = g;
+  for (let k = -12; k <= 12; k++) { ctx.beginPath(); ctx.moveTo(cx, hz); ctx.lineTo(cx + k * W * .16, H); ctx.stroke(); }
+  /* stars */
+  const streak = Math.abs(spd) > .22;
+  for (const s of stars) {
+    s.z -= spd * dt;
+    if (s.z <= .03) Object.assign(s, newStar(1));
+    else if (s.z > 1) Object.assign(s, newStar(.04));
+    const sx = cx + s.x / s.z * f, sy = cy + s.y / s.z * f;
+    if (sx < -20 || sx > W + 20 || sy < -20 || sy > H + 20) continue;
+    const a = clamp(1 - s.z) * (s.c ? .7 : .95) * col.alpha;
+    const c = s.c ? col.b : col.a;
+    if (streak) {
+      const z2 = Math.min(1, s.z + spd * .06);
+      ctx.strokeStyle = hexA(c, a); ctx.lineWidth = (1 - s.z) * 2 + .3;
+      ctx.beginPath(); ctx.moveTo(cx + s.x / z2 * f, cy + s.y / z2 * f); ctx.lineTo(sx, sy); ctx.stroke();
+    } else {
+      const sz = (1 - s.z) * (s.sq ? 4 : 2.4) + .5;
+      ctx.fillStyle = hexA(c, a);
+      ctx.fillRect(sx - sz / 2, sy - sz / 2, sz, sz);
+    }
+  }
+}
+function hexA(h, a) { const n = parseInt(h.slice(1), 16); return `rgba(${n >> 16},${(n >> 8) & 255},${n & 255},${clamp(a).toFixed(3)})`; }
+
+/* main loop */
+let lastT = 0, lastY = scrollY, vel = 0;
+function loop(ts) {
+  const dt = Math.min(.05, (ts - (lastT || ts)) / 1000); lastT = ts;
+  const y = scrollY;
+  const v = dt > 0 ? (y - lastY) / dt : 0; lastY = y;
+  vel += (v - vel) * Math.min(1, dt * 6);
+  const target = reduced.matches ? 0 : clamp(.09 + vel * .00042, -1.1, 2.6);
+  spd += (target - spd) * Math.min(1, dt * 3);
+  drawWarp(dt);
+  if (!flat) {
+    if (introStart) { const k = clamp((ts - introStart) / 1600); intro = -0.62 * (1 - eOut(k)); if (k >= 1) introStart = 0; }
+    const pT = y / L + intro;
+    const prev = pS;
+    pS += (pT - pS) * Math.min(1, dt * 9);
+    if (Math.abs(pT - pS) < .0005) pS = pT;
+    if (force || Math.abs(pS - prev) > 1e-5) renderScenes(pS);
+  }
+  requestAnimationFrame(loop);
+}
+
+/* flat reveal */
+const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) e.target.classList.add('in'); }), { threshold: .12 });
+scenes.forEach((s) => io.observe(s));
+function flatCurrent() {
+  if (!flat) return;
+  let best = 0;
+  S.forEach((s, i) => { if (s.sc.getBoundingClientRect().top < innerHeight * .5) best = i; });
+  if (best !== cur) setCurrent(best);
+}
+addEventListener('scroll', flatCurrent, { passive: true });
+
+/* init */
+setTheme(store.get('kd-theme') === 'light' ? 'light' : 'dark');
+setFont(store.get('kd-font') || 'A');
+resizeWarp();
+layout();
+let rz;
+addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { resizeWarp(); flat = mq.matches; layout(); }, 120); });
+mq.addEventListener('change', () => { flat = mq.matches; layout(); });
+const startKey = location.hash.slice(1);
+const startIdx = S.findIndex((s) => s.key === startKey);
+if (startIdx > 0) { go(startIdx, false); pS = flat ? 0 : (startIdx + .1); intro = 0; }
+else if (!flat && scrollY < 10 && !reduced.matches) { introStart = performance.now(); pS = -0.62; }
+else intro = 0;
+if (flat) { setCurrent(0); flatCurrent(); }
+requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>
