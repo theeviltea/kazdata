@@ -91,42 +91,24 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stro
 .pj{position:relative;padding:12px}
 .pj-bg{position:absolute;inset:0;border-radius:28px;background:var(--card);border:1px solid var(--line)}
 .pj-slot:hover .pj-bg{border-color:rgba(2,146,236,.5)}
-.pj-stage{position:relative;height:clamp(170px,30vh,280px);border-radius:20px;overflow:hidden;display:grid;place-items:center;--pw:clamp(96px,14vh,138px)}
+.pj-stage{position:relative;height:clamp(180px,31vh,290px);border-radius:20px;overflow:hidden;--pw:clamp(118px,17vh,158px)}
 .pj-info{position:relative;padding:18px 12px 8px}
 .pj-top{display:flex;align-items:baseline;justify-content:space-between;gap:12px}.pj-top .mono{color:var(--muted2)}
 .pj-info p{margin:8px 0 0;font-size:15px;line-height:1.55;color:var(--muted)}
-.ph{position:relative;width:var(--pw);aspect-ratio:9/19;font-size:calc(var(--pw)/11);border-radius:1.5em;background:#fff;padding:.35em;box-shadow:0 2em 3em rgba(0,0,0,.35);transform:rotate(-7deg) translateY(16%);transition:transform .7s cubic-bezier(.2,.7,.2,1)}
-.pj-slot:hover .ph{transform:rotate(-3deg) translateY(10%) scale(1.04)}
-.scr{height:100%;border-radius:1.2em;overflow:hidden;background:#F2F5FA;display:flex;flex-direction:column;gap:.45em}
-.ln{display:block;height:.42em;border-radius:1em;background:#D9E0EA}.w80{width:80%}.w70{width:70%}.w60{width:60%}.w50{width:50%}.w40{width:40%}
-.m-card{display:flex;align-items:center;gap:.5em;margin:0 .5em;padding:.55em;border-radius:.8em;background:#fff}.m-card span{flex:1;display:flex;flex-direction:column;gap:.35em}
-.m-card.col{flex-direction:column;align-items:stretch;gap:.35em}.m-card .img{display:block;height:2.6em;border-radius:.5em;background:#EEF3F8}
-.av{flex:none;width:1.9em;height:1.9em;border-radius:50%;background:#FFD43B}.av.b{background:#3589F2}
+.ph{position:absolute;left:50%;top:10%;width:var(--pw);aspect-ratio:600/1298;margin-left:calc(var(--pw) / -2);box-sizing:border-box;padding:calc(var(--pw) * .028);border-radius:calc(var(--pw) * .16);background:#0B0E14;box-shadow:0 30px 50px rgba(0,0,0,.42),inset 0 0 0 1px rgba(255,255,255,.14);transition:transform .7s cubic-bezier(.2,.7,.2,1),translate .7s cubic-bezier(.2,.7,.2,1)}
+.ph img{display:block;width:100%;height:100%;object-fit:cover;object-position:top;border-radius:calc(var(--pw) * .135)}
+.ph-front{transform:translateX(24%) rotate(5deg)}.ph-back{transform:translate(-38%,7%) rotate(-10deg) scale(.9)}.ph-back img{filter:brightness(.9)}.ph-solo{transform:rotate(-5deg)}
+.pj-slot:hover .ph{translate:0 -6%}.pj-slot:hover .ph-back{translate:-6% -3%}
+.gbr{position:absolute;left:7%;right:7%;top:13%;border-radius:10px;overflow:hidden;background:#fff;box-shadow:0 30px 50px rgba(0,0,0,.45);transform:perspective(800px) rotateX(9deg);transform-origin:top;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.gbr img{display:block;width:100%;height:auto}
+.pj-slot:hover .gbr{transform:perspective(800px) rotateX(0) translateY(-6%) scale(1.03)}
+.br-top{display:flex;align-items:center;gap:5px;padding:7px 10px;background:#E8EDE6}.br-top i{width:7px;height:7px;border-radius:50%;background:#B9C3B7}.br-top span{flex:1;height:10px;margin-left:8px;border-radius:10px;background:#fff}
 .st-919{background:#3589F2}
 .sh{position:absolute;background:#3F94FF}.sh.c1{width:46%;aspect-ratio:1;border-radius:50%;left:-12%;top:-14%}.sh.c2{width:30%;aspect-ratio:1;border-radius:50%;right:-6%;bottom:-8%}
 .sh.d1{width:22%;aspect-ratio:1;right:10%;top:10%;transform:rotate(45deg);border-radius:12%}.sh.d2{width:14%;aspect-ratio:1;left:12%;bottom:14%;transform:rotate(45deg);border-radius:12%}
-.m919-h{display:flex;flex-direction:column;gap:.5em;padding:1.4em .7em .7em;background:#3589F2}.m919-h b{font-family:Unbounded,sans-serif;font-weight:700;font-size:1.6em;line-height:1;color:#fff}
-.m-pill{display:block;height:1.5em;border-radius:1em;background:#fff}
-.m-float{position:absolute;right:7%;top:26%;width:calc(var(--pw)*1.05);font-size:calc(var(--pw)/11);display:flex;align-items:center;gap:.5em;padding:.6em;border-radius:.9em;background:#fff;box-shadow:0 1.4em 2.4em rgba(0,0,0,.3);transform:rotate(5deg);transition:transform .7s}
-.m-float span{flex:1;display:flex;flex-direction:column;gap:.35em}.m-float em{font-style:normal;font-weight:700;font-size:.8em;color:#fff;background:#3589F2;padding:.35em .6em;border-radius:1em}
-.pj-slot:hover .m-float{transform:rotate(0) translateY(-8%)}
 .st-orda{background:#172A51}
 .star{position:absolute;fill:#129ED9}.star.s1{width:26%;left:6%;top:8%}.star.s2{width:12%;right:12%;top:14%;fill:#7CC6E9}.star.s3{width:18%;right:4%;bottom:6%;fill:#0B7DB0}
-.st-orda .scr{background:#F2F6FA}
-.mo-hero{position:relative;display:flex;align-items:center;justify-content:center;gap:.6em;height:6.4em;margin:0;padding-top:1em;background:linear-gradient(180deg,#172A51,#129ED9);overflow:hidden}
-.mo-bg{position:absolute;left:.3em;right:.3em;bottom:.2em;font-family:var(--fd);font-weight:800;font-size:1.15em;line-height:1;letter-spacing:.04em;text-align:center;color:rgba(255,255,255,.14)}
-.mo-hero .cr{width:2.1em;height:2.1em;border-radius:50%;background:#fff}.mo-hero b{position:relative;font-weight:800;font-size:.9em;color:#fff}
-.mo-chips{display:flex;gap:.35em;margin:0 .5em}.mo-chips i{height:1.4em;flex:1;border-radius:.6em;background:#E3EAF3}.mo-chips i.on{background:#172A51}
-.st-orda .m-card .img{background:#E7F5FB}
 .st-geo{background:#06280C}
-.gbr{width:86%;font-size:calc(var(--pw)/11);border-radius:.8em;background:#F4F6F2;overflow:hidden;box-shadow:0 2em 3em rgba(0,0,0,.4);transform:perspective(600px) rotateX(10deg) translateY(6%);transition:transform .7s cubic-bezier(.2,.7,.2,1)}
-.pj-slot:hover .gbr{transform:perspective(600px) rotateX(0) translateY(0) scale(1.03)}
-.br-top{display:flex;align-items:center;gap:.3em;padding:.45em .6em;background:#E8EDE6}.br-top i{width:.5em;height:.5em;border-radius:50%;background:#B9C3B7}.br-top span{flex:1;height:.8em;margin-left:.6em;border-radius:1em;background:#fff}
-.br-nav{display:flex;align-items:center;gap:.6em;padding:.55em .7em;background:#fff}.br-nav b{width:3.6em;height:.8em;border-radius:.3em;background:#227831}.br-nav span{flex:1;height:1.1em;border-radius:1em;background:#F4F6F2}.br-nav em{width:1.6em;height:1.1em;border-radius:1em;background:#227831}
-.br-hero{position:relative;display:flex;flex-direction:column;gap:.4em;padding:.9em .8em;background:linear-gradient(100deg,#06280C 45%,#0B3A13);overflow:hidden}.br-hero .ln{background:rgba(255,255,255,.85)}.br-hero .w50{background:#DCE7DE;opacity:.6}
-.g-pill{width:3.4em;height:.7em;border-radius:1em;background:#7BDB84}.g-btn{width:4em;height:1.2em;margin-top:.3em;border-radius:1em;background:#7BDB84}
-.g-dev{position:absolute;right:1em;bottom:-.4em;width:2.2em;height:4.4em;border-radius:.4em .4em 0 0;background:linear-gradient(#B8AA80,#6B5E36)}
-.br-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.45em;padding:.6em .7em .8em}.br-row span{display:flex;flex-direction:column;gap:.35em;padding:.4em;border-radius:.6em;background:#fff}.br-row i{height:2.2em;border-radius:.4em;background:#E8EDE6}.br-row b{height:.9em;border-radius:1em;background:#227831}
 /* sections */
 .head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 40px;margin-bottom:clamp(20px,4vh,40px)}
 .head .stack{gap:14px;max-width:700px}
@@ -284,41 +266,27 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stro
 
 <div class="pj-slot l"><article class="pj">
 <div class="pj-bg" data-p="bg"></div>
-<div class="pj-stage st-919" data-p aria-hidden="true">
+<div class="pj-stage st-919" data-p role="img" aria-label="Экраны приложения 919: вакансии и поиск талантов">
 <i class="sh c1"></i><i class="sh d1"></i><i class="sh c2"></i><i class="sh d2"></i>
-<div class="ph"><div class="scr">
-<div class="m919-h"><b>919</b><span class="m-pill"></span></div>
-<div class="m-card"><i class="av"></i><span><i class="ln w80"></i><i class="ln w50"></i></span></div>
-<div class="m-card"><i class="av b"></i><span><i class="ln w70"></i><i class="ln w40"></i></span></div>
-<div class="m-card"><i class="av"></i><span><i class="ln w60"></i><i class="ln w50"></i></span></div>
-</div></div>
-<div class="m-float f919"><i class="av"></i><span><i class="ln w80"></i><i class="ln w50"></i></span><em>Hire</em></div>
+<div class="ph ph-back"><img src="img/projects/919-talent.webp" alt="" loading="lazy" decoding="async"></div>
+<div class="ph ph-front"><img src="img/projects/919-vacancies.webp" alt="" loading="lazy" decoding="async"></div>
 </div>
 <div class="pj-info" data-p><div class="pj-top"><h3 class="disp h3">919</h3><span class="mono">ОАЭ</span></div><p>Маркетплейс найма для hospitality, ивентов, F&amp;B и сервиса.</p><div class="tags"><span>Мобильное приложение</span><span>B2B-платформа</span></div></div>
 </article></div>
 
 <div class="pj-slot c"><article class="pj">
 <div class="pj-bg" data-p="bg"></div>
-<div class="pj-stage st-orda" data-p aria-hidden="true">
-<svg class="star s1" viewBox="0 0 24 24"><path d="M12 0C12.8 8 16 11.2 24 12 16 12.8 12.8 16 12 24 11.2 16 8 12.8 0 12 8 11.2 11.2 8 12 0z"/></svg><svg class="star s2" viewBox="0 0 24 24"><path d="M12 0C12.8 8 16 11.2 24 12 16 12.8 12.8 16 12 24 11.2 16 8 12.8 0 12 8 11.2 11.2 8 12 0z"/></svg><svg class="star s3" viewBox="0 0 24 24"><path d="M12 0C12.8 8 16 11.2 24 12 16 12.8 12.8 16 12 24 11.2 16 8 12.8 0 12 8 11.2 11.2 8 12 0z"/></svg>
-<div class="ph"><div class="scr">
-<div class="mo-hero"><span class="mo-bg">MATCH DAY</span><i class="cr"></i><b>VS</b><i class="cr"></i></div>
-<div class="mo-chips"><i class="on"></i><i></i><i></i></div>
-<div class="m-card col"><i class="img"></i><i class="ln w80"></i><i class="ln w50"></i></div>
-<div class="m-card col"><i class="img"></i><i class="ln w70"></i></div>
-</div></div>
+<div class="pj-stage st-orda" data-p role="img" aria-label="Главный экран фан-приложения ORDA">
+<svg class="star s1" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C12.8 8 16 11.2 24 12 16 12.8 12.8 16 12 24 11.2 16 8 12.8 0 12 8 11.2 11.2 8 12 0z"/></svg><svg class="star s2" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C12.8 8 16 11.2 24 12 16 12.8 12.8 16 12 24 11.2 16 8 12.8 0 12 8 11.2 11.2 8 12 0z"/></svg><svg class="star s3" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C12.8 8 16 11.2 24 12 16 12.8 12.8 16 12 24 11.2 16 8 12.8 0 12 8 11.2 11.2 8 12 0z"/></svg>
+<div class="ph ph-solo"><img src="img/projects/orda-home.webp" alt="" loading="lazy" decoding="async"></div>
 </div>
 <div class="pj-info" data-p><div class="pj-top"><h3 class="disp h3">ORDA</h3><span class="mono">Казахстан</span></div><p>Официальное фан-приложение ФК «Ордабасы»: матчи, магазин, медиацентр, квизы.</p><div class="tags"><span>Мобильное приложение</span><span>E-commerce</span></div></div>
 </article></div>
 
 <div class="pj-slot r"><article class="pj">
 <div class="pj-bg" data-p="bg"></div>
-<div class="pj-stage st-geo" data-p aria-hidden="true">
-<div class="gbr"><div class="br-top"><i></i><i></i><i></i><span></span></div>
-<div class="br-nav"><b></b><span></span><em></em></div>
-<div class="br-hero"><span class="g-pill"></span><i class="ln w70"></i><i class="ln w50"></i><span class="g-btn"></span><i class="g-dev"></i></div>
-<div class="br-row"><span><i></i><b></b></span><span><i></i><b></b></span><span><i></i><b></b></span></div>
-</div>
+<div class="pj-stage st-geo" data-p role="img" aria-label="Главная страница интернет-магазина Geokurs">
+<div class="gbr"><div class="br-top"><i></i><i></i><i></i><span></span></div><img src="img/projects/geokurs-home.webp" alt="" loading="lazy" decoding="async"></div>
 </div>
 <div class="pj-info" data-p><div class="pj-top"><h3 class="disp h3">Geokurs</h3><span class="mono">Казахстан</span></div><p>Редизайн интернет-магазина геодезического оборудования.</p><div class="tags"><span>Веб</span><span>E-commerce</span><span>Редизайн</span></div></div>
 </article></div>
