@@ -48,7 +48,8 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stro
 .btn.ghost{background:var(--soft);color:var(--head);font-weight:500}.btn.ghost:hover{background:var(--soft2)}
 /* warp + stage */
 #warp{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
-#stage{position:fixed;inset:0;z-index:1;pointer-events:none}
+#stage{position:fixed;inset:0;z-index:1;pointer-events:none;transition:opacity .3s}
+html.jumping #stage{opacity:0;transition-duration:.22s}
 .scene{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:88px 0 44px;perspective:1100px;perspective-origin:50% 48%;visibility:hidden}
 .scene.on{visibility:visible}.scene.act{pointer-events:auto}
 .fit{width:100%;display:flex;justify-content:center;transform:scale(var(--fit,1));transform-style:preserve-3d}
@@ -750,7 +751,9 @@ function layout() {
 /* scene rendering */
 let pS = 0, intro = -0.62, introStart = 0, force = true, cur = -1;
 function renderScenes(p) {
+  if (jumpTo >= 0 && Math.abs(p - jumpTo - 0.1) < 0.04) jumpTo = -1;
   S.forEach((s) => {
+    if (jumpTo >= 0 && s.i !== jumpTo) { s.sc.classList.remove('on', 'act'); s.sc.inert = true; s.settled = false; return; }
     const t = p - s.i, last = s.i === N - 1;
     const A = t < 0 ? (t + 0.62) / 0.62 : 1;
     const E = (!last && t > 0.3) ? (t - 0.3) / 0.62 : 0;
@@ -798,10 +801,27 @@ function setCurrent(i) {
 
 /* navigation */
 $$('.nav a').forEach((a) => { a.dataset.t = a.textContent; });
+// long jumps (2+ sections, or the logo from the bottom) skip the in-between scenes:
+// fade the stage out, warp the starfield, cut to the target and let only it assemble
+let jumpTo = -1, jumpTm = 0, boostUntil = 0;
 function go(i, smooth = true) {
   i = clamp(+i, 0, N - 1);
-  if (flat) { S[i].sc.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto' }); return; }
-  scrollTo({ top: (i + 0.1) * L, behavior: smooth ? 'smooth' : 'auto' });
+  const far = smooth && !reduced.matches && Math.abs(i - (flat ? cur : pS - 0.1)) > 1.2;
+  if (flat) {
+    if (!far) { S[i].sc.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto' }); return; }
+    root.classList.add('jumping'); boostUntil = performance.now() + 700; clearTimeout(jumpTm);
+    jumpTm = setTimeout(() => { S[i].sc.scrollIntoView({ behavior: 'auto' }); lastY = scrollY; requestAnimationFrame(() => root.classList.remove('jumping')); }, 230);
+    return;
+  }
+  const top = (i + 0.1) * L;
+  if (!far) { scrollTo({ top, behavior: smooth ? 'smooth' : 'auto' }); return; }
+  root.classList.add('jumping'); boostUntil = performance.now() + 900; clearTimeout(jumpTm);
+  jumpTm = setTimeout(() => {
+    jumpTo = i;
+    scrollTo({ top, behavior: 'auto' }); lastY = scrollY;
+    pS = i - 0.6; force = true; // the target scene flies in from depth
+    root.classList.remove('jumping');
+  }, 240);
 }
 document.addEventListener('click', (ev) => {
   const a = ev.target.closest('[data-go]');
@@ -1100,7 +1120,7 @@ function loop(ts) {
   const y = scrollY;
   const v = dt > 0 ? (y - lastY) / dt : 0; lastY = y;
   vel += (v - vel) * Math.min(1, dt * 6);
-  const target = reduced.matches ? 0 : clamp(.09 + vel * .00042, -1.1, 2.6);
+  const target = reduced.matches ? 0 : ts < boostUntil ? 2.6 : clamp(.09 + vel * .00042, -1.1, 2.6);
   spd += (target - spd) * Math.min(1, dt * 3);
   drawWarp(dt);
   tilt(ts, dt);
