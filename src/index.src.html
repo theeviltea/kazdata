@@ -85,26 +85,7 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stro
 .t1{top:9%;left:3%}.t2{top:15%;right:1%}.t3{bottom:13%;right:5%}.t4{bottom:7%;left:9%}
 @keyframes spin{to{transform:rotate(360deg)}}
 /* projects */
-.pjs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
-.pj-slot{transition:transform .7s cubic-bezier(.2,.7,.2,1)}
 
-.pj-slot:hover{transform:translateZ(50px)}
-.pj{position:relative;padding:12px}
-.pj-bg{position:absolute;inset:0;border-radius:28px;background:var(--card);transition:background-color .4s}
-.pj-slot:hover .pj-bg{background:var(--cardh)}
-.pj-stage{position:relative;height:clamp(220px,35vh,330px);border-radius:20px;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:18px}
-.st-919{background:#3589F2}.st-orda{background:linear-gradient(180deg,#172A51,#0E3A6E)}.st-geo{background:linear-gradient(160deg,#06280C,#0B3A13)}
-.ph{height:100%;aspect-ratio:900/1948;box-sizing:border-box;padding:1.3%;border-radius:22px;background:#0B0E14;box-shadow:0 18px 36px rgba(0,0,0,.35),inset 0 0 0 1px rgba(255,255,255,.14);transition:transform .6s cubic-bezier(.2,.7,.2,1)}
-.ph img{display:block;width:100%;height:100%;object-fit:cover;border-radius:19px}
-.gbr{width:100%;border-radius:10px;overflow:hidden;background:#fff;box-shadow:0 18px 36px rgba(0,0,0,.4);transition:transform .6s cubic-bezier(.2,.7,.2,1)}
-.gbr img{display:block;width:100%;height:auto}
-.pj-slot:hover .ph,.pj-slot:hover .gbr{transform:translateY(-4px) scale(1.035)}
-.pj-info{position:relative;padding:18px 12px 8px}
-.pj-top{display:flex;align-items:baseline;justify-content:space-between;gap:12px}.pj-top .mono{color:var(--muted2)}
-.pj-info p{margin:8px 0 0;font-size:15px;line-height:1.55;color:var(--muted)}
-.pj-open{position:absolute;inset:0;z-index:3;transform:translateZ(3px);border:0;border-radius:28px;background:transparent;cursor:pointer}
-.pj-open:focus-visible{outline:2px solid var(--acc);outline-offset:4px}
-.pj-more{display:inline-flex;align-items:center;gap:6px;margin-top:12px;font-size:14px;font-weight:600;color:var(--acct);transition:gap .3s}.pj-slot:hover .pj-more{gap:10px}
 /* project modal */
 .pmo{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:clamp(10px,3vw,32px);background:rgba(4,8,14,.45);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);opacity:0;transition:opacity .35s}
 .pmo.show{opacity:1}.pmo[hidden]{display:none}
@@ -202,6 +183,60 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stro
 .hint{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:15;display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);transition:opacity .4s;pointer-events:none}
 .hint svg{animation:nudge 1.6s ease-in-out infinite}
 @keyframes nudge{50%{transform:translateY(4px)}}
+/* projects band */
+.pband{--h:clamp(420px,56vh,580px);position:relative;height:var(--h);margin-top:6px}
+.pband-cv{position:absolute;top:0;left:calc(50% - 50vw / var(--fit,1));width:calc(100vw / var(--fit,1));height:100%;pointer-events:none}
+.pband-in{position:relative;height:100%;opacity:calc(1 - var(--out,0)*2.6)}
+.pslides{display:grid;height:100%;touch-action:pan-y}
+.pslide{grid-area:1/1;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);align-items:center;gap:clamp(24px,4vw,56px);min-height:0;visibility:hidden;pointer-events:none}
+.pslide.on,.pslide.out{visibility:visible}.pslide.on{pointer-events:auto}
+.ps-text{align-self:center;padding-bottom:64px;color:#fff}
+.ps-text>*{opacity:0;transform:translateY(22px);transition:opacity .5s,transform .8s var(--spr)}
+.pband.ready .pslide.on .ps-text>*{opacity:1;transform:none}
+.pband.ready .pslide.on .ps-text>:nth-child(2){transition-delay:.06s}.pband.ready .pslide.on .ps-text>:nth-child(3){transition-delay:.12s}.pband.ready .pslide.on .ps-text>:nth-child(4){transition-delay:.18s}.pband.ready .pslide.on .ps-text>:nth-child(5){transition-delay:.24s}
+.pslide.out .ps-text>*{opacity:0;transform:translateY(-14px);transition-duration:.3s,.4s}
+.ps-n{font-size:13px;color:rgba(255,255,255,.72)}
+.ps-t{margin:10px 0 16px;font-size:calc(clamp(44px,5.4vw,80px)*var(--fds));line-height:.95;color:#fff}
+.ps-text p{max-width:460px;margin:0;font-size:17px;line-height:1.6;color:rgba(255,255,255,.9)}
+.ps-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}.ps-tags span{padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.16);font-size:13px;font-weight:500;color:#fff}
+.ps-more{display:inline-flex;align-items:center;gap:10px;margin-top:28px;padding:14px 24px;border:0;border-radius:999px;background:#fff;color:#0262D0;font:600 15px/1 var(--fb);cursor:pointer;transition:translate .35s var(--spr),box-shadow .35s,opacity .5s,transform .8s var(--spr)}
+.ps-more svg{width:18px;height:18px;transition:transform .35s var(--spr)}
+.ps-more:hover{translate:0 -2px;box-shadow:0 14px 30px rgba(0,30,90,.35)}.ps-more:hover svg{transform:translateX(4px)}
+.ps-more:focus-visible,.ps-arr:focus-visible,.ps-bars button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.ps-vis{position:relative;height:100%;min-height:0}
+.shot{position:absolute;display:block;opacity:0;box-shadow:0 30px 70px rgba(0,22,70,.45);transition:opacity .6s,transform 1s var(--spr)}
+.v-phones .shot{top:8%;height:84%;width:auto;aspect-ratio:900/1948;object-fit:cover;border-radius:clamp(18px,2.2vw,30px)}
+.v-phones .s1{left:50%;margin-left:calc(var(--h)*-.84*900/1948/2);z-index:2;transform:translateY(60px)}
+.v-phones .s2,.v-phones .s3{top:16%;height:68%;transform:translateX(50px)}
+.v-phones .s2{left:12%}.v-phones .s3{right:12%}
+.v-web .w1{left:0;top:50%;width:88%;height:auto;aspect-ratio:1920/1200;margin-top:-27.5%;border-radius:12px;transform:translateX(60px)}
+.v-web .w2{right:2%;bottom:6%;height:64%;width:auto;aspect-ratio:900/1948;border-radius:22px;z-index:2;transform:translateY(60px)}
+.pband.ready .pslide.on .shot{opacity:1;transform:none}
+.pband.ready .pslide.on .s1,.pband.ready .pslide.on .w1{transition-delay:.05s}.pband.ready .pslide.on .s2{transition-delay:.15s}.pband.ready .pslide.on .s3,.pband.ready .pslide.on .w2{transition-delay:.25s}
+.pslide.out .shot{opacity:0;transform:translateX(-70px);transition-duration:.35s,.5s}
+.ps-nav{position:absolute;left:0;bottom:clamp(22px,4vh,40px);z-index:3;display:flex;align-items:center;gap:14px;opacity:0;transition:opacity .6s .3s}
+.pband.ready .ps-nav{opacity:1}
+.ps-arr{display:flex;align-items:center;justify-content:center;width:46px;height:46px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.16);color:#fff;cursor:pointer;transition:background .25s,transform .35s var(--spr)}
+.ps-arr svg{width:20px;height:20px}.ps-arr:hover{background:rgba(255,255,255,.3);transform:scale(1.08)}
+.ps-bars{display:flex;gap:6px}
+.ps-bars button{position:relative;width:34px;height:4px;padding:0;border:0;border-radius:2px;background:rgba(255,255,255,.28);overflow:hidden;cursor:pointer}
+.ps-bars button::before{content:"";position:absolute;left:0;right:0;top:-10px;bottom:-10px}
+.ps-bars button::after{content:"";position:absolute;inset:0;background:#fff;transform:scaleX(0);transform-origin:left}
+.ps-bars button.done::after{transform:scaleX(1)}
+.ps-bars button.run::after{animation:psRun 6.5s linear forwards}
+.pband.hold .ps-bars button.run::after{animation-play-state:paused}
+@keyframes psRun{to{transform:scaleX(1)}}
+@media (max-width:760px){
+.pband{--h:auto;height:auto;margin-top:0}
+.pband-in{padding:44px 0 36px}
+.pslide{grid-template-columns:minmax(0,1fr);align-content:start;gap:22px}
+.ps-vis{order:-1;height:340px}
+.ps-text{padding-bottom:0}
+.ps-t{font-size:calc(44px*var(--fds))}.ps-text p{font-size:16px}
+.v-phones .s1{margin-left:calc(340px*-.84*900/1948/2)}.v-phones .s2{left:4%}.v-phones .s3{right:4%}
+.v-web .w1{width:100%;margin-top:-31%}.v-web .w2{height:58%;right:0;bottom:0}
+.ps-nav{position:static;margin-top:26px}
+}
 /* frosted glass surfaces */
 .card,.pj-bg,.panel-bg,.cta-bg,.faq,.ap,.pill,.tag{background:var(--sheen),var(--glass);backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);box-shadow:var(--gsh)}
 .card:hover,.pj-slot:hover .pj-bg,.faq:hover,.faq.open{background:var(--sheen),var(--glassh)}
@@ -276,7 +311,6 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stro
 .flat .scene{overflow-x:clip}
 .flat .fit{transform:none}
 .flat #track,.flat .rail,.flat .hint{display:none}
-.flat .pj-slot{transform:none}
 .flat [data-p]{transition:opacity .7s,transform .7s cubic-bezier(.2,.7,.2,1)}
 .flat .scene:not(.in) [data-p]{opacity:0;transform:translateY(24px)}
 @media (max-width:1000px){.nav{display:none}}
@@ -436,35 +470,29 @@ html.menu-open,html.menu-open body{overflow:hidden}
 <section class="scene" data-key="projects" data-name="Проекты" aria-label="Проекты">
 <div class="fit"><div class="inner">
 <div class="head"><div class="stack"><h2 class="disp h2" data-split>Что мы строим</h2></div><p class="sub" data-p>Мобильные приложения и веб-платформы для бизнеса в Казахстане и ОАЭ.</p></div>
-<div class="pjs">
-
-<div class="pj-slot l"><article class="pj">
-<div class="pj-bg" data-p="bg"></div>
-<div class="pj-stage st-919" data-p role="img" aria-label="Экран приложения 919: лента вакансий">
-<div class="ph"><img src="img/projects/919-1.webp" alt="" loading="lazy" decoding="async"></div>
+<div class="pband" id="pband" role="region" aria-roledescription="карусель" aria-label="Проекты KazData">
+<canvas class="pband-cv" id="pbandCv" aria-hidden="true"></canvas>
+<div class="pband-in">
+<div class="pslides" id="pslides" aria-live="polite">
+<article class="pslide on" data-i="0" aria-roledescription="слайд" aria-label="1 из 3: 919">
+<div class="ps-text"><span class="ps-n mono">01</span><h3 class="disp ps-t">919</h3><p>Маркетплейс найма для hospitality, ивентов, F&amp;B и сервиса: вакансии, отклики и профили специалистов в одном приложении.</p><div class="ps-tags"><span>Мобильное приложение</span><span>B2B-платформа</span></div><button class="ps-more" type="button" data-project="919">Подробнее о проекте<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.75 12h14.5M13 5.75 19.25 12 13 18.25"/></svg></button></div>
+<div class="ps-vis v-phones"><img class="shot s2" src="img/projects/919-2.webp" alt="919: подбор специалистов" loading="lazy" decoding="async"><img class="shot s1" src="img/projects/919-1.webp" alt="919: лента вакансий" loading="lazy" decoding="async"><img class="shot s3" src="img/projects/919-3.webp" alt="919: профиль кандидата" loading="lazy" decoding="async"></div>
+</article>
+<article class="pslide" data-i="1" aria-roledescription="слайд" aria-label="2 из 3: ORDA" aria-hidden="true">
+<div class="ps-text"><span class="ps-n mono">02</span><h3 class="disp ps-t">ORDA</h3><p>Официальное фан-приложение ФК «Ордабасы»: матчи, билеты, фан-зона, магазин клуба и квизы.</p><div class="ps-tags"><span>Мобильное приложение</span><span>E-commerce</span></div><button class="ps-more" type="button" data-project="orda">Подробнее о проекте<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.75 12h14.5M13 5.75 19.25 12 13 18.25"/></svg></button></div>
+<div class="ps-vis v-phones"><img class="shot s2" src="img/projects/orda-2.webp" alt="ORDA: фан-зона" loading="lazy" decoding="async"><img class="shot s1" src="img/projects/orda-1.webp" alt="ORDA: главный экран" loading="lazy" decoding="async"><img class="shot s3" src="img/projects/orda-4.webp" alt="ORDA: магазин клуба" loading="lazy" decoding="async"></div>
+</article>
+<article class="pslide" data-i="2" aria-roledescription="слайд" aria-label="3 из 3: Geokurs" aria-hidden="true">
+<div class="ps-text"><span class="ps-n mono">03</span><h3 class="disp ps-t">Geokurs</h3><p>Редизайн интернет-магазина геодезического оборудования: каталог, карточки товаров и мобильная версия.</p><div class="ps-tags"><span>Веб</span><span>E-commerce</span><span>Редизайн</span></div><button class="ps-more" type="button" data-project="geokurs">Подробнее о проекте<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.75 12h14.5M13 5.75 19.25 12 13 18.25"/></svg></button></div>
+<div class="ps-vis v-web"><img class="shot w1" src="img/projects/geokurs-1.webp" alt="Geokurs: главная страница" loading="lazy" decoding="async"><img class="shot w2" src="img/projects/geokurs-4.webp" alt="Geokurs: мобильная версия" loading="lazy" decoding="async"></div>
+</article>
 </div>
-<div class="pj-info" data-p><div class="pj-top"><h3 class="disp h3">919</h3></div><p>Маркетплейс найма для hospitality, ивентов, F&amp;B и сервиса.</p><div class="tags"><span>Мобильное приложение</span><span>B2B-платформа</span></div><span class="pj-more">Подробнее<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.75 12h14.5M13 5.75 19.25 12 13 18.25"/></svg></span></div>
-<button class="pj-open" type="button" data-project="919" aria-label="Открыть проект 919"></button>
-</article></div>
-
-<div class="pj-slot c"><article class="pj">
-<div class="pj-bg" data-p="bg"></div>
-<div class="pj-stage st-orda" data-p role="img" aria-label="Главный экран фан-приложения ORDA">
-<div class="ph"><img src="img/projects/orda-1.webp" alt="" loading="lazy" decoding="async"></div>
+<div class="ps-nav">
+<button class="ps-arr" id="psPrev" type="button" aria-label="Предыдущий проект"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.25 12H4.75M11 5.75 4.75 12 11 18.25"/></svg></button>
+<div class="ps-bars"><button type="button" aria-label="Проект 1: 919"></button><button type="button" aria-label="Проект 2: ORDA"></button><button type="button" aria-label="Проект 3: Geokurs"></button></div>
+<button class="ps-arr" id="psNext" type="button" aria-label="Следующий проект"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.75 12h14.5M13 5.75 19.25 12 13 18.25"/></svg></button>
 </div>
-<div class="pj-info" data-p><div class="pj-top"><h3 class="disp h3">ORDA</h3></div><p>Официальное фан-приложение ФК «Ордабасы»: матчи, магазин, медиацентр, квизы.</p><div class="tags"><span>Мобильное приложение</span><span>E-commerce</span></div><span class="pj-more">Подробнее<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.75 12h14.5M13 5.75 19.25 12 13 18.25"/></svg></span></div>
-<button class="pj-open" type="button" data-project="orda" aria-label="Открыть проект ORDA"></button>
-</article></div>
-
-<div class="pj-slot r"><article class="pj">
-<div class="pj-bg" data-p="bg"></div>
-<div class="pj-stage st-geo" data-p role="img" aria-label="Главная страница интернет-магазина Geokurs">
-<div class="gbr"><img src="img/projects/geokurs-1.webp" alt="" loading="lazy" decoding="async"></div>
 </div>
-<div class="pj-info" data-p><div class="pj-top"><h3 class="disp h3">Geokurs</h3></div><p>Редизайн интернет-магазина геодезического оборудования.</p><div class="tags"><span>Веб</span><span>E-commerce</span><span>Редизайн</span></div><span class="pj-more">Подробнее<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.75 12h14.5M13 5.75 19.25 12 13 18.25"/></svg></span></div>
-<button class="pj-open" type="button" data-project="geokurs" aria-label="Открыть проект Geokurs"></button>
-</article></div>
-
 </div>
 </div></div>
 </section>
@@ -967,6 +995,93 @@ function drawWarp(dt) {
 }
 function hexA(h, a) { const n = parseInt(h.slice(1), 16); return `rgba(${n >> 16},${(n >> 8) & 255},${n & 255},${clamp(a).toFixed(3)})`; }
 
+/* projects band: pixels assemble left to right into a wavy brand-blue band, then the carousel comes in */
+const pband = $('#pband'), pcv = $('#pbandCv'), pcx = pcv.getContext('2d');
+const PB = { sc: pband.closest('.scene'), W: 0, H: 0, P: 14, cols: 0, rows: 0, prog: 0, want: false, ready: false, t: 0, out: 0, dpr: 1 };
+PB.i = scenes.indexOf(PB.sc);
+const PB_BASE = '#0270E0', PB_FRONT = '#2BA9F7', PB_TEX = '#0A7DE8', PB_DOT = '#3DB2F8';
+function sizeBand() {
+  const W = pcv.offsetWidth, H = pcv.offsetHeight;
+  if (!W || !H || (W === PB.W && H === PB.H)) return;
+  PB.W = W; PB.H = H; PB.P = W < 760 ? 10 : 14; PB.dpr = Math.min(2, devicePixelRatio || 1);
+  PB.cols = Math.ceil(W / PB.P); PB.rows = Math.ceil(H / PB.P);
+  pcv.width = Math.round(W * PB.dpr); pcv.height = Math.round(H * PB.dpr);
+}
+const hsh = (c, r) => { const x = Math.sin(c * 127.1 + r * 311.7) * 43758.5453; return x - Math.floor(x); };
+// wavy top/bottom edge, in rows
+const edge = (c, t, ph) => 1.7 + 1.2 * Math.sin(c * .13 + t * .8 + ph) + .7 * Math.sin(c * .37 - t * .55 + ph * 2);
+function drawBand(dt) {
+  let vis;
+  if (flat) vis = PB.want;
+  else {
+    vis = PB.sc.classList.contains('on');
+    const t = pS - PB.i;
+    if (vis && t > -0.2) PB.want = true;
+    if (!vis) { if (PB.prog) { PB.prog = 0; PB.want = false; PB.ready = false; pband.classList.remove('ready'); } return; }
+    PB.out = clamp(t > .3 ? (t - .3) / .55 : 0);
+    pband.style.setProperty('--out', PB.out.toFixed(3));
+  }
+  if (!vis) return;
+  sizeBand();
+  if (!PB.cols) return;
+  PB.t += dt;
+  if (PB.want && PB.prog < 1) PB.prog = Math.min(1, PB.prog + dt / (reduced.matches ? .01 : 1.5));
+  if (PB.prog >= 1 && !PB.ready) { PB.ready = true; pband.classList.add('ready'); psStart(); }
+  const { P, cols, rows, dpr } = PB, t = reduced.matches ? 0 : PB.t, g = PB.prog * 1.32, o = PB.out;
+  pcx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  pcx.clearRect(0, 0, PB.W, PB.H);
+  for (let c = 0; c < cols; c++) {
+    const top = edge(c, t, 0), bot = edge(c, t, 2.4), x = c * P;
+    for (let r = 0; r < rows; r++) {
+      const h = hsh(c, r), inB = r >= top && r < rows - bot;
+      const stray = !inB && (r < top ? top - r : r - (rows - bot)) < 2.2 && h < .16; // loose pixels along the wave
+      if (!inB && !stray) continue;
+      // build-up: a wave front sweeps left to right
+      const d = c / cols + .07 * Math.sin(r * .45 + c * .05) + h * .09;
+      let k = clamp((g - d) / .1);
+      if (o > 0) k *= 1 - clamp((o * 1.5 - (h * .5 + (1 - c / cols) * .5)) / .2);
+      if (k <= 0) continue;
+      const s = P * (.35 + .65 * k), y = r * P;
+      pcx.globalAlpha = stray ? .55 * k : 1;
+      pcx.fillStyle = k < 1 ? PB_FRONT : stray ? PB_DOT : (h < .035 && Math.sin(t * 1.3 + h * 90) > .4 ? PB_TEX : PB_BASE);
+      pcx.fillRect(x + (P - s) / 2, y + (P - s) / 2, Math.ceil(s), Math.ceil(s));
+    }
+  }
+  pcx.globalAlpha = 1;
+}
+if (flat) {
+  new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) PB.want = true; }), { threshold: .2 }).observe(pband);
+}
+/* carousel */
+const psSlides = $$('.pslide', pband), psBars = $$('.ps-bars button', pband);
+let psI = 0, psLock = 0;
+function psShow(n, dir = 1) {
+  n = (n + psSlides.length) % psSlides.length;
+  if (n === psI) return;
+  const prev = psSlides[psI], next = psSlides[n];
+  prev.classList.remove('on'); prev.classList.add('out'); prev.setAttribute('aria-hidden', 'true');
+  clearTimeout(psLock); psLock = setTimeout(() => prev.classList.remove('out'), 600);
+  next.classList.add('on'); next.removeAttribute('aria-hidden');
+  psI = n; psBarsSet();
+}
+function psBarsSet() {
+  psBars.forEach((b, k) => { b.classList.remove('run', 'done'); void b.offsetWidth; if (k < psI) b.classList.add('done'); if (k === psI) b.classList.add('run'); b.setAttribute('aria-current', k === psI); });
+}
+function psStart() { psBarsSet(); }
+psBars.forEach((b, k) => {
+  b.addEventListener('click', () => psShow(k, k > psI ? 1 : -1));
+  b.addEventListener('animationend', () => { if (k === psI && PB.ready && !reduced.matches) psShow(psI + 1); });
+});
+$('#psPrev').addEventListener('click', () => psShow(psI - 1, -1));
+$('#psNext').addEventListener('click', () => psShow(psI + 1, 1));
+pband.addEventListener('pointerenter', (e) => { if (e.pointerType !== 'touch') pband.classList.add('hold'); });
+pband.addEventListener('pointerleave', () => pband.classList.remove('hold'));
+pband.addEventListener('focusin', (e) => { if (e.target.matches(':focus-visible')) pband.classList.add('hold'); });
+pband.addEventListener('focusout', () => pband.classList.remove('hold'));
+pband.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') { e.preventDefault(); psShow(psI - 1, -1); } else if (e.key === 'ArrowRight') { e.preventDefault(); psShow(psI + 1, 1); } });
+let psX = null;
+$('#pslides').addEventListener('pointerdown', (e) => { psX = e.clientX; });
+$('#pslides').addEventListener('pointerup', (e) => { if (psX === null) return; const dx = e.clientX - psX; psX = null; if (Math.abs(dx) > 50) psShow(psI + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1); });
 /* hero tilt */
 const orb = $('#orb');
 let px = 0, py = 0, trx = 0, try_ = 0;
@@ -989,6 +1104,7 @@ function loop(ts) {
   spd += (target - spd) * Math.min(1, dt * 3);
   drawWarp(dt);
   tilt(ts, dt);
+  drawBand(dt);
   if (!flat) {
     if (introStart) { const k = clamp((ts - introStart) / 1600); intro = -0.62 * (1 - eOut(k)); if (k >= 1) introStart = 0; }
     const pT = y / L + intro;
@@ -1071,7 +1187,7 @@ function pmClose() {
   setTimeout(() => { pmo.hidden = true; }, 300);
   if (pmOpener) pmOpener.focus({ preventScroll: true });
 }
-$$('.pj-open').forEach((b) => b.addEventListener('click', () => pmOpen(b.dataset.project, b)));
+$$('.ps-more').forEach((b) => b.addEventListener('click', () => pmOpen(b.dataset.project, b)));
 $('#pmX').addEventListener('click', pmClose);
 pmo.addEventListener('click', (e) => { if (e.target === pmo) pmClose(); });
 document.addEventListener('keydown', (e) => {
