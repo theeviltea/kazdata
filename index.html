@@ -229,12 +229,12 @@ html.jumping #stage{opacity:0;transition-duration:.22s}
 @keyframes psRun{to{transform:scaleX(1)}}
 @media (max-width:760px){
 .pband{--h:auto;height:auto;margin-top:0}
-.pband-in{padding:44px 0 36px}
-.pslide{grid-template-columns:minmax(0,1fr);align-content:start;gap:22px}
-.ps-vis{order:-1;height:340px}
+.pband-in{padding:40px 0 34px}
+.pslide{grid-template-columns:minmax(0,1fr);align-content:start;gap:18px}
+.ps-vis{order:-1;height:min(300px,78vw)}
 .ps-text{padding-bottom:0}
 .ps-t{font-size:calc(44px*var(--fds))}.ps-text p{font-size:16px}
-.v-phones .s1{margin-left:calc(340px*-.84*900/1948/2)}.v-phones .s2{left:4%}.v-phones .s3{right:4%}
+.v-phones .s1{margin-left:calc(min(300px,78vw)*-.84*900/1948/2)}.v-phones .s2{left:4%}.v-phones .s3{right:4%}
 .v-web .w1{width:100%;margin-top:-31%}.v-web .w2{height:58%;right:0;bottom:0}
 .ps-nav{position:static;margin-top:26px}
 }
@@ -1032,7 +1032,7 @@ const hsh = (c, r) => { const x = Math.sin(c * 127.1 + r * 311.7) * 43758.5453; 
 const edge = (c, t, ph) => 1.7 + 1.2 * Math.sin(c * .13 + t * .8 + ph) + .7 * Math.sin(c * .37 - t * .55 + ph * 2);
 function drawBand(dt) {
   let vis;
-  if (flat) vis = PB.want;
+  if (flat) { vis = PB.want || PB.sc.getBoundingClientRect().top < innerHeight * .85; PB.want = vis; if (PB.out) { PB.out = 0; pband.style.removeProperty('--out'); } }
   else {
     vis = PB.sc.classList.contains('on');
     const t = pS - PB.i;
@@ -1069,9 +1069,8 @@ function drawBand(dt) {
   }
   pcx.globalAlpha = 1;
 }
-if (flat) {
-  new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) PB.want = true; }), { threshold: .2 }).observe(pband);
-}
+// phones / reduced motion: build the band once it scrolls into view (observer is always on, since flat mode can switch on after load)
+new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting && flat) PB.want = true; }), { threshold: .15 }).observe(pband);
 /* carousel */
 const psSlides = $$('.pslide', pband), psBars = $$('.ps-bars button', pband);
 let psI = 0, psLock = 0;
